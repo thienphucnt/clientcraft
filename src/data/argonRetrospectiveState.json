@@ -1,9 +1,9 @@
 {
   "lastAuditedPowerDrawId": "01430",
   "lastAuditedPowerDrawDate": "2026-11-28",
-  "lastAuditedMegaDrawId": "01594",
-  "lastAuditedMegaDrawDate": "2026-11-27",
-  "lastAuditedAtIct": "2026-11-28 19:13:00",
+  "lastAuditedMegaDrawId": "01595",
+  "lastAuditedMegaDrawDate": "2026-11-29",
+  "lastAuditedAtIct": "2026-11-29 19:10:00",
   "engineVersion": "v4.1-deterministic-covering",
   "recentAudits": [
     {
@@ -240,6 +240,18 @@
         "Synced Power 6/55 #01430 (2026-11-28, JP1 54.69B VND, JP2 3.32B VND, 0 winners) and post-#01430 buildDynamicGameConfigForDate calibration into src/data/empiricalSeed2026.ts",
         "Updated UI & API fallback dates/draw floors to 2026-11-28 / #01430 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
         "Verified 400-draw (41d/45t, +21.03% lift) and 700-draw (67d/73t, +12.20% lift) OOS holdout gate; rejected wide-wheel/coreV perturbations that regressed OOS and retained clean v4.1 engine"
+      ]
+    },
+    {
+      "gameType": "6/45",
+      "drawId": "01595",
+      "date": "2026-11-29",
+      "numbers": [2, 15, 31, 36, 43, 44],
+      "finding": "Honest OOS-gated post-mortem (#01595: 02-15-31-36-43-44, Sum=171, 3O-3E, 2L-4H, consecPair 43-44, JP1=26.21B VND [0 winners]): Pre-draw 14-Ball Master Pool captured 1/6 (44 at rank #13) while Slot 5's Top-21 deterministic C(12,6)=924 Wide-Wheel Hedge captured two additional winners ranked #16 (36) and #18 (02), yielding 3/6 unique winners across the 5x6 tickets (best ticket: Slot 5 ANTI_SPLIT_EV with 2/6 [02, 36] + 1xNear±1 [45->44]; Slot 4 with 1/6 [44] + 1xNear±1 [16->15]; Slot 3 with 3xNear±1 [01->02, 14->15, 45->44]; Slot 1 bracketing 15 via [14, 16]; Slot 2 with 1xNear±1 [01->02]; 8 total ±1 near-misses, 0 VND won on 50,000 VND outlay). Zero Lag-1/Lag-2/Lag-3 repeats carried over; instead 4/6 winners shifted ±1 off #01593/#01594 anchors (01->02, 16->15 into #01594's sole empty Decade 11-20, 35->36, 45->44) alongside medium-skip rested anchors 31 (skip=6, companionLift=0.893) and 43 (skip=7, Cold-12). Tested generalizable medium-skip 7..10 hazard smoothing, 3-draw sandwich bridge re-weighting, and Slot-5 pair-novelty scoring against the 400-draw (42d/46t, +23.72% lift, p=0.0894) and 700-draw (68d/74t, +13.74% lift, p=0.1480) OOS holdout gate: all three candidates regressed Mega 6/45 OOS from 26d/27t (45d/47t on 350d) down to 21-25d/23-26t (34-44d/37-46t on 350d). Per strict anti-overfitting guardrails, retained v4.1 engine unchanged and synced #01595 empirical seed + 36-step damped Hedge recalibration (companionLift +0.45% -> 15.51%, neighborMagnet +0.36% -> 12.38%, bridgeMidpoint +0.07% -> 10.19%, decadeRebound +0.05% -> 5.10%, shortSurge -0.40% -> 12.31%, survivalRebound -0.34% -> 20.11%, lagRepeat -0.11% -> 13.14%).",
+      "evolvedChanges": [
+        "Synced Mega 6/45 #01595 (2026-11-29, JP1 26.21B VND, 0 winners) and post-#01595 buildDynamicGameConfigForDate calibration into src/data/empiricalSeed2026.ts",
+        "Updated UI & API fallback dates/draw floors to 2026-11-29 / #01595 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
+        "Verified 400-draw (42d/46t, +23.72% lift, p=0.0894) and 700-draw (68d/74t, +13.74% lift, p=0.1480) OOS holdout gate; rejected medium-skip hazard, 3-draw bridge, and Slot-5 pair-novelty perturbations that regressed OOS and retained clean v4.1 engine"
       ]
     }
   ]
