@@ -1,9 +1,9 @@
 {
-  "lastAuditedPowerDrawId": "01430",
-  "lastAuditedPowerDrawDate": "2026-11-28",
+  "lastAuditedPowerDrawId": "01431",
+  "lastAuditedPowerDrawDate": "2026-12-01",
   "lastAuditedMegaDrawId": "01595",
   "lastAuditedMegaDrawDate": "2026-11-29",
-  "lastAuditedAtIct": "2026-11-29 19:10:00",
+  "lastAuditedAtIct": "2026-12-01 19:17:00",
   "engineVersion": "v4.1-deterministic-covering",
   "recentAudits": [
     {
@@ -252,6 +252,19 @@
         "Synced Mega 6/45 #01595 (2026-11-29, JP1 26.21B VND, 0 winners) and post-#01595 buildDynamicGameConfigForDate calibration into src/data/empiricalSeed2026.ts",
         "Updated UI & API fallback dates/draw floors to 2026-11-29 / #01595 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
         "Verified 400-draw (42d/46t, +23.72% lift, p=0.0894) and 700-draw (68d/74t, +13.74% lift, p=0.1480) OOS holdout gate; rejected medium-skip hazard, 3-draw bridge, and Slot-5 pair-novelty perturbations that regressed OOS and retained clean v4.1 engine"
+      ]
+    },
+    {
+      "gameType": "6/55",
+      "drawId": "01431",
+      "date": "2026-12-01",
+      "numbers": [13, 16, 38, 40, 49, 52],
+      "bonus": 30,
+      "finding": "Honest OOS-gated post-mortem (#01431: 13-16-38-40-49-52 + Bonus 30, Sum=208, 2O-4E, 2L-4H, 0 consecPairs, JP1=58.33B VND [0 winners], JP2=3.72B VND [0 winners]): Pre-draw 14-Ball Master Pool and Core-13 L(13,6,3,5) 5x6 standard tickets captured 1/6 exact main winner (38 at rank #7, bisecting #01430's 37-39) across Slot 1 HOT_MOMENTUM (18-27-28-34-38-41: 1/6 + 1xNear±1 [41->40]) and Slot 4 GOLDEN_EQUILIBRIUM (14-23-24-28-38-39: 1/6 + 2xNear±1 [14->13, 39->38]), plus 0/6 + 2xNear±1 on Slots 3 & 5 and 0/6 + 1xNear±1 on Slot 2 (8 total ±1 near-misses, 0 VND won on 50,000 VND outlay; two additional winners 16 [rank #17, Cold-12 #2] and 49 [rank #18, Lag-1 carryover] sat inside the Top-24 hotPool just outside Core-13). Structural genesis centered on 3 Sandwich Midpoint Bridges (38 bisecting 37-39 from #01430; 16 bisecting 14-18 from #01429 at Lo-Gan peak skip=18; JP2 Bonus 30 bisecting 28 and Bonus 32 from #01429 at skip=17), 3 Empty-Decade Rebounds into #01430's two empty decades 11-20 (13 [-1 off 14] & 16) and 51-55 (52, echoing 49-52 from #01425/#01420), Lag-1 carryover 49 (#01430), and Lag-3/+1 neighbor shift 40 (#01428 & +1 off 39). Tested four generalizable hypotheses (bridge-decade/hazard cross-synergy, Lag-3 ±1 neighbor continuity, Power 6/55 Slot-5 Top-17 wide-wheel hedge, and g3=30 triplet coverage re-weighting) against the 400-draw (42d/46t, +23.72% lift, p=0.0894; 6/55 16d/19t, +42.43% lift, p=0.0842) and 700-draw (67d/73t, +12.20% lift; 6/55 22d/26t) strictly unseen OOS holdout gate: all four candidates regressed Power 6/55 OOS down to 12-14d/14-18t on 200 draws and 15-20d/18-25t on 350 draws. Per strict anti-overfitting guardrails, preserved v4.1 engine code unchanged and synced #01431 empirical seed + 36-step damped Hedge recalibration (neighborMagnet +0.26% -> 13.18%, bridgeMidpoint +0.15% -> 11.00%, shortSurge +0.08% -> 13.38%, decadeRebound -0.14% -> 6.54%, lagRepeat -0.13% -> 18.01%, companionLift -0.12% -> 11.15%, multiHorizon -0.09% -> 10.62%, survivalRebound -0.02% -> 16.12%).",
+      "evolvedChanges": [
+        "Synced Power 6/55 #01431 (2026-12-01, JP1 58.33B VND, JP2 3.72B VND, 0 winners) and post-#01431 buildDynamicGameConfigForDate calibration into src/data/empiricalSeed2026.ts",
+        "Updated UI & API fallback dates/draw floors to 2026-12-01 / #01431 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
+        "Verified 400-draw (42d/46t, +23.72% lift, p=0.0894) and 700-draw (67d/73t, +12.20% lift) OOS holdout gate; rejected bridge-decade synergy, Lag-3 neighbor continuity, Slot-5 Wide-17, and g3=30 wheel perturbations that regressed OOS and retained clean v4.1 engine"
       ]
     }
   ]
