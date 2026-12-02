@@ -1,9 +1,9 @@
 {
   "lastAuditedPowerDrawId": "01431",
   "lastAuditedPowerDrawDate": "2026-12-01",
-  "lastAuditedMegaDrawId": "01595",
-  "lastAuditedMegaDrawDate": "2026-11-29",
-  "lastAuditedAtIct": "2026-12-01 19:17:00",
+  "lastAuditedMegaDrawId": "01596",
+  "lastAuditedMegaDrawDate": "2026-12-02",
+  "lastAuditedAtIct": "2026-12-02 19:13:00",
   "engineVersion": "v4.1-deterministic-covering",
   "recentAudits": [
     {
@@ -265,6 +265,18 @@
         "Synced Power 6/55 #01431 (2026-12-01, JP1 58.33B VND, JP2 3.72B VND, 0 winners) and post-#01431 buildDynamicGameConfigForDate calibration into src/data/empiricalSeed2026.ts",
         "Updated UI & API fallback dates/draw floors to 2026-12-01 / #01431 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
         "Verified 400-draw (42d/46t, +23.72% lift, p=0.0894) and 700-draw (67d/73t, +12.20% lift) OOS holdout gate; rejected bridge-decade synergy, Lag-3 neighbor continuity, Slot-5 Wide-17, and g3=30 wheel perturbations that regressed OOS and retained clean v4.1 engine"
+      ]
+    },
+    {
+      "gameType": "6/45",
+      "drawId": "01596",
+      "date": "2026-12-02",
+      "numbers": [4, 15, 29, 36, 39, 40],
+      "finding": "Honest OOS-gated post-mortem (#01596: 04-15-29-36-39-40, Sum=163, 3O-3E, 2L-4H, consecPair 39-40, JP1=28.62B VND [0 winners]): Pre-draw 14-Ball Master Pool and 5x6 standard tickets (Core-15 L(15,6,3,4) + Slot-5 C(12,6)=924 Top-21 Wide-Wheel Hedge) captured 1/6 exact main winner (36 at rank #8) across Slot 2 COLD_REBOUND (01-02-31-36-37-45: 1/6 + 1xNear±1 [37->36]) and Slot 4 GOLDEN_EQUILIBRIUM (02-23-27-35-36-44: 1/6 + 1xNear±1 [35->36]), plus 0/6 + 4xNear±1 on Slot 1 HOT_MOMENTUM (14-16-27-35-38-43, bracketing 15 via [14, 16] alongside 35->36 & 38->39), 0/6 + 2xNear±1 on Slot 3 DELTA_SYSTEM (14->15, 38->39), and 0/6 + 2xNear±2 on Slot 5 (8 total ±1 near-misses, 0 VND won on 50,000 VND outlay; two additional winners 15 [rank #18] and 04 [rank #20, Cold-12 #1 at skip=15] sat inside the Top-24 hotPool outside Core-15). Structural genesis centered on 2 Lag-1 Carryovers from #01595 (15 & 36, with 36 also +1 off #01594's 35 at companionLift=1.00), Dual Sandwich Bridge + Empty-Decade Rebound 29 (exact ±2 midpoint bisecting 27 [#01594] and 31 [#01595] into #01595's sole empty Decade 21-30), Peak Lo-Gan Hazard Rebound 04 (skip=15 = 2.0*mu_g, R=0.985, -1 off #01594's 05), and Decade 31-40 consecutive pair 39-40 (39 +1 off #01594's 38 paired with multi-horizon leader 40 at skip=6). Tested four generalizable hypotheses (Slot-5 C(13,6)/C(14,6) candidate pool expansion, skip=0 multi-hit survivalRebound floor lift, Lag-3 ±1 neighborMagnet continuity, and wider slot5WideV=22/15) against the 400-draw (42d/46t, +23.72% lift, p=0.0894; 6/45 26d/27t, +13.25% lift) and 700-draw (67d/73t, +12.20% lift; 6/45 45d/47t, +12.65% lift) strictly unseen OOS holdout gate: all four candidates regressed OOS down to 31-41d/35-45t on 400 draws and 57-66d/63-72t on 700 draws. Per strict anti-overfitting guardrails, preserved v4.1 engine code unchanged and synced #01596 empirical seed + 36-step damped Hedge recalibration (shortSurge +0.37% -> 12.68%, lagRepeat +0.13% -> 13.27%, multiHorizon +0.08% -> 11.34%, bridgeMidpoint +0.07% -> 10.26%, companionLift +0.06% -> 15.57%, decadeRebound -0.08% -> 5.02%, neighborMagnet -0.24% -> 12.14%, survivalRebound -0.38% -> 19.73%).",
+      "evolvedChanges": [
+        "Synced Mega 6/45 #01596 (2026-12-02, JP1 28.62B VND, 0 winners) and post-#01596 buildDynamicGameConfigForDate calibration into src/data/empiricalSeed2026.ts",
+        "Updated UI & API fallback dates/draw floors to 2026-12-02 / #01596 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
+        "Verified 400-draw (42d/46t, +23.72% lift, p=0.0894) and 700-draw (67d/73t, +12.20% lift) OOS holdout gate; rejected Slot-5 C(13,6)/C(14,6), skip=0 hazard lift, Lag-3 neighborMagnet, and wide-pool perturbations that regressed OOS and retained clean v4.1 engine"
       ]
     }
   ]
