@@ -1,9 +1,9 @@
 {
-  "lastAuditedPowerDrawId": "01431",
-  "lastAuditedPowerDrawDate": "2026-12-01",
+  "lastAuditedPowerDrawId": "01432",
+  "lastAuditedPowerDrawDate": "2026-12-03",
   "lastAuditedMegaDrawId": "01596",
   "lastAuditedMegaDrawDate": "2026-12-02",
-  "lastAuditedAtIct": "2026-12-02 19:13:00",
+  "lastAuditedAtIct": "2026-12-03 20:26:00",
   "engineVersion": "v4.1-deterministic-covering",
   "recentAudits": [
     {
@@ -277,6 +277,19 @@
         "Synced Mega 6/45 #01596 (2026-12-02, JP1 28.62B VND, 0 winners) and post-#01596 buildDynamicGameConfigForDate calibration into src/data/empiricalSeed2026.ts",
         "Updated UI & API fallback dates/draw floors to 2026-12-02 / #01596 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
         "Verified 400-draw (42d/46t, +23.72% lift, p=0.0894) and 700-draw (67d/73t, +12.20% lift) OOS holdout gate; rejected Slot-5 C(13,6)/C(14,6), skip=0 hazard lift, Lag-3 neighborMagnet, and wide-pool perturbations that regressed OOS and retained clean v4.1 engine"
+      ]
+    },
+    {
+      "gameType": "6/55",
+      "drawId": "01432",
+      "date": "2026-12-03",
+      "numbers": [2, 8, 9, 11, 28, 37],
+      "bonus": 19,
+      "finding": "Honest OOS-gated post-mortem (#01432: 02-08-09-11-28-37 + Bonus 19, Sum=95 [-1.97σ], 3O-3E, 4L-2H, consecPair 08-09, JP1=60.21B VND [0 winners], JP2=3.93B VND [1 winner -> reset currentJackpot2Vnd to 3.00B VND seed]): Pre-draw 14-Ball Master Pool and Core-13 L(13,6,3,5) 5x6 standard tickets captured 2/6 exact main winners (37 at rank #7 & 28 at rank #10), achieving 2/6 + 2xNear±1 [27->28, 38->37] on Slot 1 HOT_MOMENTUM (27-28-37-38-40-42), 2/6 + 2xNear±2 [04->02, 39->37] on Slot 3 DELTA_SYSTEM (04-28-37-39-41-50), 1/6 [37] + 1xNear±1 [38->37] on Slot 5 ANTI_SPLIT_EV, 0/6 + 2xNear±1 on Slot 2 COLD_REBOUND, and 0/6 + 1xNear±1 on Slot 4 GOLDEN_EQUILIBRIUM (6 total ±1 near-misses, 0 VND won on 50,000 VND outlay). Structural genesis centered on 4 Empty-Decade Rebound winners into #01431's two empty decades 01-10 (02 at skip=9 [-2 off #01430's 04], 08 at Cold-12 #7 deep Lo-Gan drought skip=36 [R=1.000], and 09 at Cold-12 #3 skip=14) and 21-30 (28 as Lag-3 repeat from #01429 + +1 off #01430's 27 at companionLift=0.909), alongside Cold-12 #2 peak Lo-Gan rebound 11 (skip=19, survivalRebound=0.818), Lag-2 / -1 neighbor carryover 37 (#01430 repeat & -1 off #01431's 38), and JP2 Bonus 19 (skip=10). Tested five generalizable hypotheses (overdue-decade hazard cross-synergy, 2-draw Low/High half-space mean-reversion synergy, Power 6/55 Slot-5 Top-18 wide-wheel hedge, recency-weighted pairwise co-occurrence matrix, and Cold-12 top-1 core swap) against the 400-draw (42d/46t, +23.72% lift, p=0.0894; 6/55 16d/19t, +42.43% lift, p=0.0842) and 700-draw (67d/73t, +12.20% lift; 6/55 22d/26t, +11.37% lift) strictly unseen OOS holdout gate: all five candidates regressed Power 6/55 OOS down to 11-15d/14-18t on 200 draws (35-40d/38-46t combined 400d; 58-67d/66-73t combined 700d). Per strict anti-overfitting guardrails, preserved v4.1 engine code unchanged and synced #01432 empirical seed + 36-step damped Hedge recalibration (survivalRebound +0.71% -> 16.83%, decadeRebound +0.15% -> 6.69%, lagRepeat -0.05% -> 17.96%, companionLift -0.07% -> 11.08%, multiHorizon -0.10% -> 10.52%, shortSurge -0.18% -> 13.20%, neighborMagnet -0.23% -> 12.95%, bridgeMidpoint -0.23% -> 10.77%).",
+      "evolvedChanges": [
+        "Synced Power 6/55 #01432 (2026-12-03, JP1 60.21B VND [0 winners], JP2 3.93B VND [1 winner -> reset to 3.00B VND seed]) and post-#01432 buildDynamicGameConfigForDate calibration into src/data/empiricalSeed2026.ts",
+        "Updated UI & API fallback dates/draw floors to 2026-12-03 / #01432 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
+        "Verified 400-draw (42d/46t, +23.72% lift, p=0.0894) and 700-draw (67d/73t, +12.20% lift) OOS holdout gate; rejected overdue-decade synergy, half-space mean-reversion, Slot-5 Wide-18, exp-decay pair matrix, and Cold-12 core-swap perturbations that regressed OOS and retained clean v4.1 engine"
       ]
     }
   ]
