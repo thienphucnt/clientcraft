@@ -145,15 +145,15 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
     gameType: "6/45",
     name: "Mega 6/45",
     vietnameseName: "Vietlott Mega 6/45",
-    latestDrawId: "01596",
-    latestDrawDate: "2026-12-02",
-    nextDrawId: "01597",
+    latestDrawId: "01597",
+    latestDrawDate: "2026-12-04",
+    nextDrawId: "01598",
     maxNum: 45,
     midPoint: 22,
     totalCombinations: 8145060,
     minJackpot1Vnd: 12_000_000_000,
-    currentJackpot1Vnd: 28_624_521_500,
-    seedMultiplier: 2.39,
+    currentJackpot1Vnd: 31_440_357_500,
+    seedMultiplier: 2.62,
     meanSum: 138.0,
     stdDevSum: 29.95,
     minPossibleSum: 21,
@@ -169,32 +169,32 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
     cutoffTimeICT: "17:30",
     broadcastWindowICT: "18:00–18:30",
     hotPool: [
-      44, 36, 2, 15, 38, 41, 40, 31, 14, 43, 37, 39, 30, 16, 1, 3, 45, 9, 23, 35, 42, 22, 10, 4,
+      14, 40, 15, 39, 36, 31, 32, 41, 29, 23, 33, 30, 38, 4, 13, 2, 9, 22, 44, 1, 34, 37, 16, 45,
     ],
     hotWeights: [
-      166, 147, 146, 141, 138, 138, 137, 134, 133, 130, 120, 115, 114, 111, 110, 107, 106, 104, 104, 96, 93, 92, 92, 88,
+      174, 171, 150, 150, 148, 142, 131, 130, 130, 123, 121, 120, 119, 115, 114, 112, 109, 107, 105, 105, 100, 88, 86, 86,
     ],
-    coldOverduePool: [21, 42, 41, 9, 17, 34, 37, 25, 3, 11, 7, 19],
-    masterCorePool: [44, 36, 2, 15, 38, 41, 40, 31, 14, 43, 37, 39, 30, 16],
+    coldOverduePool: [9, 41, 42, 17, 21, 34, 37, 3, 11, 25, 7, 19],
+    masterCorePool: [14, 40, 15, 39, 36, 31, 32, 41, 29, 23, 33, 30, 38, 4],
     learnedWeights: {
-      shortSurge: 0.1268,
-      lagRepeat: 0.1327,
-      companionLift: 0.1557,
-      multiHorizon: 0.1134,
-      survivalRebound: 0.1973,
-      neighborMagnet: 0.1214,
-      bridgeMidpoint: 0.1026,
-      decadeRebound: 0.0502,
+      shortSurge: 0.1306,
+      lagRepeat: 0.1336,
+      companionLift: 0.1536,
+      multiHorizon: 0.115,
+      survivalRebound: 0.1905,
+      neighborMagnet: 0.1245,
+      bridgeMidpoint: 0.1015,
+      decadeRebound: 0.0508,
     },
     recentDrawsTop2: [
+      [13, 23, 30, 32, 33, 40], // #01597 (2026-12-04)
       [4, 15, 29, 36, 39, 40], // #01596 (2026-12-02)
-      [2, 15, 31, 36, 43, 44], // #01595 (2026-11-29)
     ],
   },
 };
 
 /**
- * Tier 2 Built-In Empirical Seed Database (Updated through Dec 3, 2026; automatically superseded by Tier 1 Live Sync)
+ * Tier 2 Built-In Empirical Seed Database (Updated through Dec 4, 2026; automatically superseded by Tier 1 Live Sync)
  */
 export const POWER_655_SEED_DRAWS: HistoricalDraw[] = [
   {
@@ -776,6 +776,20 @@ export const POWER_655_SEED_DRAWS: HistoricalDraw[] = [
 ];
 
 export const MEGA_645_SEED_DRAWS: HistoricalDraw[] = [
+  {
+    id: "01597",
+    date: "2026-12-04",
+    weekday: "Friday",
+    gameType: "6/45",
+    numbers: [13, 23, 30, 32, 33, 40],
+    sum: 171,
+    oddEven: "3O-3E",
+    lowHigh: "1L-5H",
+    consecPairs: 1,
+    consecDetail: "32-33",
+    jackpot1Vnd: 31_440_357_500,
+    jp1Winners: 0,
+  },
   {
     id: "01596",
     date: "2026-12-02",
