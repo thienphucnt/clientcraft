@@ -1,4 +1,4 @@
-' Zero-Window, Zero-Focus-Steal Launcher for Vietlott QuantMatrix Argon High Background Runner
+' Zero-Window, Zero-Focus-Steal Launcher for Vietlott QuantMatrix Neon High Background Runner
 ' Runs via wscript.exe (IMAGE_SUBSYSTEM_WINDOWS_GUI) with WindowStyle = 0 (SW_HIDE / CREATE_NO_WINDOW)
 Option Explicit
 Dim sh, cmd

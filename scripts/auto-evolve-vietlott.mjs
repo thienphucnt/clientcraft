@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Daily Vietlott QuantMatrix Auto-Evolver Telemetry, Live Sync & Missed-Day Catch-Up Detector
- * Used both by headless background Gemini 4 Argon (High) automation and diagnostics.
+ * Used both by headless background Gemini 4 Neon (High) automation and diagnostics.
  */
 
 import { execFileSync } from "node:child_process";

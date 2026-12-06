@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "v4.1-deterministic-covering",
+  "baselineOos": {
+    "asOfDate": "2026-12-06",
+    "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
+    "holdout700": "66d/72t (+10.67% lift; 6/55 22d/26t +11.37%, 6/45 44d/46t +10.25%)"
+  },
+  "rules": [
+    "Read this ledger BEFORE proposing any engine hypothesis.",
+    "Do NOT re-test any hypothesis family whose status is REJECTED unless a fundamentally new mathematical mechanism clearly distinguishes it.",
+    "Append every newly tested hypothesis with exact 400-draw and 700-draw OOS deltas and verdict (ACCEPTED or REJECTED)."
+  ],
+  "hypotheses": [
+    {
+      "id": "slot5-wide-wheel-655",
+      "family": "covering-pool-size",
+      "gameScope": "6/55",
+      "description": "Expand Power 6/55 Slot-5 ANTI_SPLIT_EV wide-wheel pool to Top-16, Top-17, Top-18, Top-21, or Top-24 (or C(12,6) wide hedge).",
+      "testedOnDraws": ["#01430", "#01431", "#01432", "#01433"],
+      "testDates": ["2026-11-28", "2026-12-01", "2026-12-03", "2026-12-05"],
+      "oos400Delta": "Regressed 6/55 from 16d/19t down to 10-14d/13-18t across Top-16/17/18/21/24",
+      "oos700Delta": "Regressed 6/55 from 22-23d/26-27t down to 13-20d/17-25t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "coreV-perturbation-655",
+      "family": "covering-pool-size",
+      "gameScope": "6/55",
+      "description": "Change Power 6/55 deterministic L(coreV,6,3,5) core pool size from 13 to 12 or 14.",
+      "testedOnDraws": ["#01430", "#01433"],
+      "testDates": ["2026-11-28", "2026-12-05"],
+      "oos400Delta": "Regressed 6/55 from 16d/19t down to 8-14d/13-17t",
+      "oos700Delta": "Regressed 6/55 from 22-23d/26-27t down to 13-20d/19-24t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "slot5-pool-expansion-645",
+      "family": "covering-pool-size",
+      "gameScope": "6/45",
+      "description": "Expand Mega 6/45 Slot-5 wide-wheel candidate pool from C(12,6) Top-21 to C(13,6), C(14,6), or slot5WideV=22/15.",
+      "testedOnDraws": ["#01596", "#01597"],
+      "testDates": ["2026-12-02", "2026-12-04"],
+      "oos400Delta": "Regressed combined 400d from 42-43d/46-47t down to 31-41d/35-45t",
+      "oos700Delta": "Regressed combined 700d down to 57-64d/63-70t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "core15-uncovered-incentive-and-pair-novelty",
+      "family": "covering-wheel-objective",
+      "gameScope": "6/45",
+      "description": "Add Core-15 u=0 uncovered-ball wheel incentive, Slot-5 pair-novelty scoring, or cov2 uncovered-pair dispersion on 6/45.",
+      "testedOnDraws": ["#01595", "#01597", "#01598"],
+      "testDates": ["2026-11-29", "2026-12-04", "2026-12-06"],
+      "oos400Delta": "Regressed OOS to 33-41d/35-45t (Slot-5 cov2 tied with 0 gain)",
+      "oos700Delta": "Regressed OOS to 59-64d/62-70t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "g3-30-triplet-reweight",
+      "family": "covering-wheel-objective",
+      "gameScope": "6/55",
+      "description": "Increase triplet coverage g3=30 wheel objective weight relative to g2 pair coverage.",
+      "testedOnDraws": ["#01431"],
+      "testDates": ["2026-12-01"],
+      "oos400Delta": "Regressed 6/55 from 16d/19t down to 12-14d/14-18t",
+      "oos700Delta": "Regressed 6/55 from 22d/26t down to 15-20d/18-25t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "coordinate-ascent-wheel-polish",
+      "family": "covering-wheel-objective",
+      "gameScope": "both",
+      "description": "Apply 1-pass coordinate-ascent post-polish across the 5 selected tickets.",
+      "testedOnDraws": ["#01598"],
+      "testDates": ["2026-12-06"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t down to 33-38d/35-42t",
+      "oos700Delta": "Regressed combined 700d from 66d/72t down to 59-62d/62-67t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "medium-skip-hazard-smoothing",
+      "family": "survival-hazard-curve",
+      "gameScope": "both",
+      "description": "Smooth survivalRebound for medium-skip balls (skip 6..10, 7..10, or rested skip=2..6 with c20=2).",
+      "testedOnDraws": ["#01595", "#01597", "#01433"],
+      "testDates": ["2026-11-29", "2026-12-04", "2026-12-05"],
+      "oos400Delta": "Regressed 6/45 from 26d to 21-25d and 6/55 from 16d down to 15d (and 8-14d on #01433)",
+      "oos700Delta": "Sub-random 1,250-draw empirical lift (0.995x in 6/45, 0.973x in 6/55); regressed 700d",
+      "status": "REJECTED"
+    },
+    {
+      "id": "skip0-hazard-floor-lift",
+      "family": "survival-hazard-curve",
+      "gameScope": "6/45",
+      "description": "Raise survivalRebound floor at skip=0 for multi-hit hot balls.",
+      "testedOnDraws": ["#01596"],
+      "testDates": ["2026-12-02"],
+      "oos400Delta": "Regressed combined 400d from 42d/46t to 31-41d/35-45t",
+      "oos700Delta": "Regressed combined 700d down to 57-66d/63-72t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "cold12-core-swap",
+      "family": "survival-hazard-curve",
+      "gameScope": "6/55",
+      "description": "Force Cold-12 #1 overdue ball into the deterministic core pool via direct core swap.",
+      "testedOnDraws": ["#01432"],
+      "testDates": ["2026-12-03"],
+      "oos400Delta": "Regressed 6/55 from 16d/19t down to 11-15d/14-18t",
+      "oos700Delta": "Regressed combined 700d down to 58-67d/66-73t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "lag3-neighbor-step-continuity",
+      "family": "lag-and-neighbor-signals",
+      "gameScope": "both",
+      "description": "Add Lag-3 ±1 neighbor continuity and 3-draw step-ladder progression weights in neighborMagnet.",
+      "testedOnDraws": ["#01431", "#01596", "#01597"],
+      "testDates": ["2026-12-01", "2026-12-02", "2026-12-04"],
+      "oos400Delta": "Regressed 6/55 from 16d/19t to 12-14d and 6/45 from 27d/28t (2x 4/6) to 26d/27t (0x 4/6)",
+      "oos700Delta": "Regressed 6/55 and 6/45 350-draw holdout counts",
+      "status": "REJECTED"
+    },
+    {
+      "id": "three-draw-bridge-reweight",
+      "family": "bridge-and-decade-synergy",
+      "gameScope": "both",
+      "description": "Re-weight 3-draw sandwich bridge midpoints or add bridge-decade / bridge-hazard cross-synergy.",
+      "testedOnDraws": ["#01595", "#01431"],
+      "testDates": ["2026-11-29", "2026-12-01"],
+      "oos400Delta": "Regressed 6/45 from 26d to 21-25d and 6/55 from 16d to 12-14d",
+      "oos700Delta": "Regressed 700d holdout counts on both games",
+      "status": "REJECTED"
+    },
+    {
+      "id": "overdue-decade-and-halfspace-reversion",
+      "family": "bridge-and-decade-synergy",
+      "gameScope": "6/55",
+      "description": "Add overdue-decade × hazard cross-synergy and 2-draw Low/High half-space mean-reversion boost.",
+      "testedOnDraws": ["#01432"],
+      "testDates": ["2026-12-03"],
+      "oos400Delta": "Regressed 6/55 from 16d/19t down to 11-15d/14-18t",
+      "oos700Delta": "Regressed combined 700d down to 58-67d/66-73t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "recency-decayed-pair-comatrix",
+      "family": "companion-cooccurrence",
+      "gameScope": "both",
+      "description": "Replace/augment conditional companionLift with 0.99^age exponential recency-decayed pairCoMatrix or overlap-weighted window120.",
+      "testedOnDraws": ["#01432", "#01598"],
+      "testDates": ["2026-12-03", "2026-12-06"],
+      "oos400Delta": "Regressed combined 400d down to 33-40d/35-46t",
+      "oos700Delta": "Regressed combined 700d down to 58-62d/62-67t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "bonus-companion-anchor-union",
+      "family": "companion-cooccurrence",
+      "gameScope": "6/55",
+      "description": "Include Power 6/55 JP2 bonus ball inside companionLift anchor union.",
+      "testedOnDraws": ["#01433"],
+      "testDates": ["2026-12-05"],
+      "oos400Delta": "Regressed 6/55 from 16d/19t down to 8-14d/13-17t",
+      "oos700Delta": "Regressed combined 700d down to 58-65d/66-71t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "consec-pair-lag1-and-wheel-bonus",
+      "family": "consecutive-pair-effects",
+      "gameScope": "both",
+      "description": "Add intra-d0 consecutive-pair Lag-1 carryover synergy or consecutive-pair block bonus in wheel scoring.",
+      "testedOnDraws": ["#01433", "#01598"],
+      "testDates": ["2026-12-05", "2026-12-06"],
+      "oos400Delta": "Regressed combined 400d down to 33-41d/35-45t",
+      "oos700Delta": "Regressed combined 700d down to 58-65d/62-71t",
+      "status": "REJECTED"
+    }
+  ]
+}

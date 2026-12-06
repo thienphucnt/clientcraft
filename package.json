@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node --test scripts/test-quant-suite.mjs",
-    "benchmark": "node scripts/benchmark-oos-holdout.mjs"
+    "benchmark": "node scripts/benchmark-oos-holdout.mjs",
+    "sync:draws": "node scripts/sync-latest-draws.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
