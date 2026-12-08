@@ -1,9 +1,9 @@
 {
-  "lastAuditedPowerDrawId": "01433",
-  "lastAuditedPowerDrawDate": "2026-12-05",
+  "lastAuditedPowerDrawId": "01434",
+  "lastAuditedPowerDrawDate": "2026-12-08",
   "lastAuditedMegaDrawId": "01598",
   "lastAuditedMegaDrawDate": "2026-12-06",
-  "lastAuditedAtIct": "2026-12-06 19:38:00",
+  "lastAuditedAtIct": "2026-12-08 19:09:00",
   "engineVersion": "v4.1-deterministic-covering",
   "recentAudits": [
     {
@@ -327,6 +327,19 @@
         "Synced Mega 6/45 #01598 (2026-12-06, JP1 36.19B VND, 0 winners) and post-#01598 buildDynamicGameConfigForDate calibration into src/data/empiricalSeed2026.ts",
         "Updated UI & API fallback dates/draw floors to 2026-12-06 / #01598 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
         "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (66d/72t, +10.67% lift) OOS holdout gate; rejected cov2 pair-wheel, overlap-weighted companionLift, recency-decayed pairCoMatrix, consecutive-pair wheel bonus, and coordinate-ascent wheel polish perturbations that regressed OOS and retained clean v4.1 engine"
+      ]
+    },
+    {
+      "gameType": "6/55",
+      "drawId": "01434",
+      "date": "2026-12-08",
+      "numbers": [2, 3, 5, 15, 34, 44],
+      "bonus": 29,
+      "finding": "Honest OOS-gated post-mortem (#01434: 02-03-05-15-34-44 + Bonus 29, Sum=103 [-1.75σ], 3O-3E, 4L-2H, 1 consecPair [02-03], JP1=66.53B VND [0 winners], JP2=3.35B VND [0 winners]): Pre-draw 14-Ball Master Pool ([9, 38, 28, 18, 8, 37, 11, 39, 2, 50, 20, 49, 21, 36]) and Core-13 L(13,6,3,5) 5x6 standard tickets captured 1/6 exact main winner (02 at rank #9, Lag-2 carryover from #01432 at lagRepeat=0.72, companionLift=1.00, survivalRebound=0.72) on Slot 3 DELTA_SYSTEM [02-08-28-38-39-50] (1/6 [02] + ±1 to Bonus [28->29]), while Slots 1, 2, 4, 5 recorded 0/6 exact main hits (with 28 sitting ±1 off JP2 Bonus 29 on Slots 1 & 4; 0 main-ball ±1 near-misses, 0 VND won on 50,000 VND outlay). Two additional winners sat inside the wider pools: 34 at rank #22 inside Top-24 hotPool (empty-decade rebound into #01433's empty Decade 31-40 at decadeRebound=0.732, skip=4, multiHorizon=0.596) and 15 at Cold-12 #12 (rank #47 overall, extreme Lo-Gan drought skip=42, survivalRebound=1.000, last seen as JP2 Bonus in #01428). Structural genesis combined Lag-2 carryover 02 with its +1 neighbor shift 03 (rank #39, skip=7, forming consecutive pair 02-03), rested Low-Odd 05 (skip=9), deep Lo-Gan rebound 15 (skip=42), empty-decade rebounds 34 (Decade 31-40) and 44 (Decade 41-50, skip=6), and JP2 Bonus 29 (+1 off #01432's 28, skip=6), while #01433's second empty Decade 51-55 stayed empty. Tested two genuinely novel hypotheses from untried families (continuous standardized signal-excess Hedge reward in hedge-weight-learner; within-draw cross-sectional Z-score conviction mapping in conviction-normalization) against the 400-draw (43d/47t, +26.41% lift, p=0.0672; 6/55 16d/19t, +42.43% lift; 6/45 27d/28t, +17.44% lift) and 700-draw (66d/72t, +10.67% lift; 6/55 22d/26t, +11.37% lift; 6/45 44d/46t, +10.25% lift) strictly unseen OOS holdout gate: continuous Hedge regressed both games (35d/40t on 400d, 55d/63t on 700d), while cross-sectional Z-conviction improved 6/45 tickets (29d/30t on 200d, 46d/49t on 350d, though 4/6 dropped) but regressed 6/55 (14d/16t on 200d, 18d/20t on 350d) and combined OOS (43d/46t on 400d, 64d/69t on 700d). Per strict anti-overfitting guardrails, preserved v4.1 engine code unchanged and verified pre-synced #01434 empirical seed + 36-step damped Hedge recalibration (survivalRebound +0.50% -> 16.84%, bridgeMidpoint +0.30% -> 10.95%, multiHorizon -0.03% -> 10.50%, companionLift -0.06% -> 11.49%, decadeRebound -0.09% -> 6.56%, lagRepeat -0.10% -> 18.27%, shortSurge -0.13% -> 12.98%, neighborMagnet -0.39% -> 12.40%).",
+      "evolvedChanges": [
+        "Verified pre-synced Power 6/55 #01434 (2026-12-08, JP1 66.53B VND, JP2 3.35B VND, 0 winners) and post-#01434 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
+        "Verified UI & API fallback dates/draw floors updated to 2026-12-08 / #01434 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
+        "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (66d/72t, +10.67% lift) OOS holdout gate; rejected continuous-signal-hedge-reward and cross-sectional-z-conviction perturbations that regressed OOS and retained clean v4.1 engine"
       ]
     }
   ]

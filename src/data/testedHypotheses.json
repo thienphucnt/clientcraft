@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-06",
+    "asOfDate": "2026-12-08",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "66d/72t (+10.67% lift; 6/55 22d/26t +11.37%, 6/45 44d/46t +10.25%)"
   },
@@ -175,6 +175,28 @@
       "testDates": ["2026-12-05", "2026-12-06"],
       "oos400Delta": "Regressed combined 400d down to 33-41d/35-45t",
       "oos700Delta": "Regressed combined 700d down to 58-65d/62-71t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "continuous-signal-hedge-reward",
+      "family": "hedge-weight-learner",
+      "gameScope": "both",
+      "description": "Replace hard Top-14 cutoff advantage in the 36-step damped Hedge learner with continuous tie-free standardized signal excess of winning balls vs universe mean.",
+      "testedOnDraws": ["#01434"],
+      "testDates": ["2026-12-08"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%) to 35d/40t (+7.58%): 6/55 16d/19t -> 12d/15t, 6/45 27d/28t -> 23d/25t",
+      "oos700Delta": "Regressed combined 700d from 66d/72t (+10.67%) to 55d/63t (-3.17%): 6/55 22d/26t -> 18d/22t, 6/45 44d/46t -> 37d/41t",
+      "status": "REJECTED"
+    },
+    {
+      "id": "cross-sectional-z-conviction",
+      "family": "conviction-normalization",
+      "gameScope": "both",
+      "description": "Replace raw power-law convictionWeight (25 + compositeScore^1.55 * 310) with within-draw cross-sectional Z-score conviction mapping (85 + 34*z) to stabilize signal-to-wheel contrast across low- and high-signal draws.",
+      "testedOnDraws": ["#01434"],
+      "testDates": ["2026-12-08"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, 2.33M VND) to 43d/46t (+23.72%, 1.97M VND): 6/55 regressed 16d/19t -> 14d/16t while 6/45 improved 27d/28t -> 29d/30t (4/6 2->1)",
+      "oos700Delta": "Regressed combined 700d from 66d/72t (+10.67%, 4.03M VND) to 64d/69t (+6.06%, 3.01M VND): 6/55 regressed 22d/26t -> 18d/20t while 6/45 improved 44d/46t -> 46d/49t (4/6 5->2)",
       "status": "REJECTED"
     }
   ]
