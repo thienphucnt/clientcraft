@@ -39,8 +39,8 @@ interface RollingForecastMatrixProps {
 
 const emptySubscribe = () => () => {};
 const getClientTodayIso = () =>
-  getICTTelemetryClock(new Date()).isoDate || "2026-12-08";
-const getServerTodayIso = () => "2026-12-08";
+  getICTTelemetryClock(new Date()).isoDate || "2026-12-09";
+const getServerTodayIso = () => "2026-12-09";
 
 export function RollingForecastMatrix({
   schedule,
