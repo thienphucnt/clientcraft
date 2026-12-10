@@ -236,7 +236,7 @@ export async function GET() {
       b.date.localeCompare(a.date)
     );
 
-    const powerSeedFloor = Number(POWER_655_SEED_DRAWS[0]?.id ?? 1434);
+    const powerSeedFloor = Number(POWER_655_SEED_DRAWS[0]?.id ?? 1435);
     const megaSeedFloor = Number(MEGA_645_SEED_DRAWS[0]?.id ?? 1599);
 
     const responsePayload: SyncStatusResponse = {
@@ -270,7 +270,7 @@ export async function GET() {
     const fallbackPayload: SyncStatusResponse = {
       tier: "TIER_2_OFFLINE_SEED_2026",
       syncedAt,
-      power655TotalDraws: Number(POWER_655_SEED_DRAWS[0]?.id ?? 1434),
+      power655TotalDraws: Number(POWER_655_SEED_DRAWS[0]?.id ?? 1435),
       mega645TotalDraws: Number(MEGA_645_SEED_DRAWS[0]?.id ?? 1599),
       latestPowerDraw: POWER_655_SEED_DRAWS[0],
       latestMegaDraw: MEGA_645_SEED_DRAWS[0],
