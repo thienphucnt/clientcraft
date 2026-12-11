@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-10",
+    "asOfDate": "2026-12-11",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -241,6 +241,28 @@
       "testDates": ["2026-12-10"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, 2.33M VND) to 37d/37t (-0.48%, 3.04M VND): 6/55 16d/19t -> 11d/11t (2x 4/6; avgMasterPoolHits 1.610->1.660), 6/45 27d/28t -> 26d/26t (3x 4/6; avgMasterPoolHits 1.785->1.805)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, 3.98M VND) to 62d/63t (-3.17%, 3.96M VND): 6/55 21d/25t -> 18d/18t (2x 4/6; avgMasterPoolHits 1.577->1.594), 6/45 44d/46t -> 44d/45t (4/6 5->3)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "ces-power-mean-factor-aggregation",
+      "family": "nonlinear-factor-aggregation",
+      "gameScope": "both",
+      "description": "Replace linear additive compositeScore aggregation in buildDynamicGameConfigForDate with concave Generalized Power-Mean (CES, p=0.65, eps=0.02) fusion across all 8 Hedge-weighted causal signals to reward multi-factor consensus over single-factor impulses.",
+      "testedOnDraws": ["#01600"],
+      "testDates": ["2026-12-11"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 23d/27t (-27.38%, p=0.9655, 1.09M VND): 6/55 16d/19t -> 11d/14t (avgMasterPoolHits 1.610->1.630), 6/45 27d/28t -> 12d/13t (4/6 2->0)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 46d/50t (-23.15%, p=0.9769, 11.89M VND via 1x 5/6 on 6/45): 6/55 21d/25t -> 18d/21t (avgMasterPoolHits 1.577->1.603), 6/45 44d/46t -> 28d/29t (4/6 5->0, 5/6 0->1)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "beam-search-covering-wheel",
+      "family": "combinatorial-beam-search",
+      "gameScope": "both",
+      "description": "Replace 1-step myopic greedy selection of the L(coreV,6,3,m) covering blocks in generateDayForecast with deterministic width-3 beam search maximizing cumulative portfolio score over the exact v4.1 objective with mask-set deduplication.",
+      "testedOnDraws": ["#01600"],
+      "testDates": ["2026-12-11"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 34d/37t (-0.48%, p=0.5336, 2.38M VND): 6/55 16d/19t -> 12d/14t (1x 4/6; avgUnionHits 1.51->1.52), 6/45 27d/28t -> 22d/23t (4/6 2->2; avgUnionHits 2.43->2.39)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 54d/57t (-12.39%, p=0.8565, 3.85M VND): 6/55 21d/25t -> 15d/17t (1x 4/6), 6/45 44d/46t -> 39d/40t (4/6 5->5)",
       "status": "REJECTED"
     }
   ]

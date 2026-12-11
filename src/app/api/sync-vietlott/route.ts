@@ -237,7 +237,7 @@ export async function GET() {
     );
 
     const powerSeedFloor = Number(POWER_655_SEED_DRAWS[0]?.id ?? 1435);
-    const megaSeedFloor = Number(MEGA_645_SEED_DRAWS[0]?.id ?? 1599);
+    const megaSeedFloor = Number(MEGA_645_SEED_DRAWS[0]?.id ?? 1600);
 
     const responsePayload: SyncStatusResponse = {
       tier: "TIER_1_LIVE_CLOUD_HYBRID",
@@ -271,7 +271,7 @@ export async function GET() {
       tier: "TIER_2_OFFLINE_SEED_2026",
       syncedAt,
       power655TotalDraws: Number(POWER_655_SEED_DRAWS[0]?.id ?? 1435),
-      mega645TotalDraws: Number(MEGA_645_SEED_DRAWS[0]?.id ?? 1599),
+      mega645TotalDraws: Number(MEGA_645_SEED_DRAWS[0]?.id ?? 1600),
       latestPowerDraw: POWER_655_SEED_DRAWS[0],
       latestMegaDraw: MEGA_645_SEED_DRAWS[0],
       powerDraws: POWER_655_SEED_DRAWS,

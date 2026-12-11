@@ -1,9 +1,9 @@
 {
   "lastAuditedPowerDrawId": "01435",
   "lastAuditedPowerDrawDate": "2026-12-10",
-  "lastAuditedMegaDrawId": "01599",
-  "lastAuditedMegaDrawDate": "2026-12-09",
-  "lastAuditedAtIct": "2026-12-10 22:24:00",
+  "lastAuditedMegaDrawId": "01600",
+  "lastAuditedMegaDrawDate": "2026-12-11",
+  "lastAuditedAtIct": "2026-12-11 19:09:00",
   "engineVersion": "v4.1-deterministic-covering",
   "recentAudits": [
     {
@@ -365,6 +365,18 @@
         "Verified pre-synced Power 6/55 #01435 (2026-12-10, JP1 69.86B VND, JP2 3.72B VND, 0 winners) and post-#01435 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
         "Verified UI & API fallback dates/draw floors updated to 2026-12-10 / #01435 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
         "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (65d/71t, +9.13% lift, p=0.2464) OOS holdout gate; rejected disjoint-annuli-multihorizon and modulo10-terminal-digit-deficit perturbations that regressed OOS and retained clean v4.1 engine"
+      ]
+    },
+    {
+      "gameType": "6/45",
+      "drawId": "01600",
+      "date": "2026-12-11",
+      "numbers": [3, 8, 9, 13, 15, 38],
+      "finding": "Honest OOS-gated post-mortem (#01600: 03-08-09-13-15-38, Sum=86 [-1.74σ], 4O-2E, 5L-1H, 1 consecPair [08-09], JP1=46.65B VND [0 winners]): After 3 consecutive High-Zone draws (#01597 1L-5H Sum=171, #01598 1L-5H Sum=165, #01599 2L-4H Sum=183) with Decade 01-10 completely empty across all 3 draws, #01600 snapped sharply back to Low-Zone (5L-1H, Sum=86). Pre-draw 14-Ball Master Pool ([30, 29, 27, 33, 14, 39, 26, 40, 31, 32, 23, 20, 44, 36]) held 0/6 exact winners while Core-15 captured 13 at rank #15 and Top-21 Wide Wheel captured 15 at rank #17 (plus 09 at rank #18 / Cold-12 #1 & 38 at rank #23 in Top-24 hotPool), yielding 2/6 unique winners across the 5x6 standard tickets (17 unique union balls, 50,000 VND outlay, 0 VND won): Slot 4 GOLDEN_EQUILIBRIUM [13-23-27-29-30-32] hit 1/6 [13]; Slot 5 ANTI_SPLIT_EV [15-20-22-26-40-44] hit 1/6 [15]; Slot 1 HOT_MOMENTUM [14-23-30-31-36-39] hit 0/6 + 3xNear±1 [14->13, 14->15, 39->38]; Slot 2 COLD_REBOUND [14-20-29-30-33-40] hit 0/6 + 2xNear±1 [14->13, 14->15]; Slot 3 DELTA_SYSTEM [14-26-27-31-33-44] hit 0/6 + 2xNear±1 [14->13, 14->15] (7 total ±1 near-misses). Structural genesis had zero Lag-1/Lag-2 repeats and split evenly between 3 Empty-Decade Rebound winners breaking the 3-draw Decade 01-10 drought (09 Cold-12 #1 skip=16 survivalRebound=0.955 decadeRebound=0.920; 03 Cold-12 #3 skip=12 survivalRebound=0.925 decadeRebound=0.920; 08 snapping a 53-draw extreme Lo-Gan drought skip=53 to form 08-09) and 3 Lag-2 ±1 neighbor shifts off #01598 (13 [-1 off 14 & Lag-3 repeat from #01597], 15 [+1 off 14], 38 [-1 off 39]). Tested two genuinely novel hypotheses from untried families (ces-power-mean-factor-aggregation with concave p=0.65 in nonlinear-factor-aggregation; beam-search-covering-wheel with deterministic width-3 beam search in combinatorial-beam-search) against the 400-draw (43d/47t, +26.41% lift, p=0.0672; 6/55 16d/19t +42.43%; 6/45 27d/28t +17.44%) and 700-draw (65d/71t, +9.13% lift, p=0.2464; 6/55 21d/25t +7.09%; 6/45 44d/46t +10.25%) strictly unseen OOS holdout gate: concave CES compressed top-core conviction and collapsed 3/6+ hits to 23d/27t (-27.38%) on 400d and 46d/50t (-23.15%, despite 1x 5/6 on 6/45) on 700d, while width-3 beam search regressed both games to 34d/37t (-0.48%) on 400d and 54d/57t (-12.39%) on 700d. Per strict anti-overfitting guardrails, preserved v4.1 engine code unchanged and verified pre-synced #01600 empirical seed + 36-step damped Hedge recalibration (decadeRebound +0.23% -> 4.93%, survivalRebound +0.13% -> 18.94%, bridgeMidpoint +0.11% -> 9.73%, neighborMagnet +0.08% -> 12.58%, multiHorizon +0.08% -> 11.98%, shortSurge +0.07% -> 13.23%, lagRepeat -0.14% -> 13.41%, companionLift -0.56% -> 15.20%).",
+      "evolvedChanges": [
+        "Verified pre-synced Mega 6/45 #01600 (2026-12-11, JP1 46.65B VND, 0 winners) and post-#01600 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
+        "Verified UI & API fallback dates/draw floors updated to 2026-12-11 / #01600 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
+        "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (65d/71t, +9.13% lift, p=0.2464) OOS holdout gate; rejected ces-power-mean-factor-aggregation and beam-search-covering-wheel perturbations that regressed OOS and retained clean v4.1 engine"
       ]
     }
   ]
