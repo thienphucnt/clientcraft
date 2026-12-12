@@ -42,7 +42,7 @@ export function ExecutiveHeader({
   megaConfig,
 }: ExecutiveHeaderProps) {
   const [clock, setClock] = useState(() =>
-    getICTTelemetryClock(new Date("2026-12-11T19:00:00+07:00"))
+    getICTTelemetryClock(new Date("2026-12-12T19:00:00+07:00"))
   );
 
   useEffect(() => {

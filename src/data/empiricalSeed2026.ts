@@ -91,9 +91,9 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
     gameType: "6/55",
     name: "Power 6/55",
     vietnameseName: "Vietlott Power 6/55",
-    latestDrawId: "01435",
-    latestDrawDate: "2026-12-10",
-    nextDrawId: "01436",
+    latestDrawId: "01436",
+    latestDrawDate: "2026-12-12",
+    nextDrawId: "01437",
     maxNum: 55,
     midPoint: 27,
     totalCombinations: 28989675,
@@ -101,9 +101,9 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
     minJackpot1Vnd: 30_000_000_000,
     minJackpot2Vnd: 3_000_000_000,
     spilloverThresholdVnd: 300_000_000_000,
-    currentJackpot1Vnd: 69_861_112_500,
-    currentJackpot2Vnd: 3_724_736_000,
-    seedMultiplier: 2.33,
+    currentJackpot1Vnd: 72_961_602_150,
+    currentJackpot2Vnd: 4_069_234_850,
+    seedMultiplier: 2.43,
     meanSum: 168.0,
     stdDevSum: 37.04,
     minPossibleSum: 21,
@@ -119,26 +119,26 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
     cutoffTimeICT: "17:30",
     broadcastWindowICT: "18:00–18:30",
     hotPool: [
-      2, 44, 3, 34, 16, 5, 15, 43, 28, 38, 9, 39, 37, 41, 42, 4, 54, 50, 8, 17, 55, 29, 7, 36,
+      41, 43, 42, 16, 3, 38, 39, 37, 54, 2, 17, 44, 40, 49, 50, 28, 34, 8, 5, 9, 36, 21, 18, 11,
     ],
     hotWeights: [
-      188, 163, 159, 152, 136, 134, 130, 124, 123, 116, 110, 107, 107, 104, 104, 98, 97, 94, 91, 88, 85, 85, 83, 83,
+      215, 205, 184, 179, 160, 159, 142, 142, 135, 132, 130, 118, 115, 111, 102, 94, 93, 91, 84, 82, 80, 80, 80, 79,
     ],
-    coldOverduePool: [30, 22, 12, 31, 26, 10, 19, 53, 51, 1, 48, 32],
-    masterCorePool: [2, 44, 3, 34, 16, 5, 15, 43, 28, 38, 9, 39, 37, 41],
+    coldOverduePool: [30, 22, 12, 26, 10, 31, 53, 19, 51, 1, 33, 35],
+    masterCorePool: [41, 43, 42, 16, 3, 38, 39, 37, 54, 2, 17, 44, 40, 49],
     learnedWeights: {
-      shortSurge: 0.1292,
-      lagRepeat: 0.1832,
-      companionLift: 0.116,
-      multiHorizon: 0.1037,
-      survivalRebound: 0.1637,
-      neighborMagnet: 0.1278,
-      bridgeMidpoint: 0.1102,
-      decadeRebound: 0.0663,
+      shortSurge: 0.1325,
+      lagRepeat: 0.1871,
+      companionLift: 0.1204,
+      multiHorizon: 0.1017,
+      survivalRebound: 0.1566,
+      neighborMagnet: 0.1272,
+      bridgeMidpoint: 0.1114,
+      decadeRebound: 0.0631,
     },
     recentDrawsTop2: [
+      [3, 17, 39, 41, 42, 43], // #01436 (2026-12-12)
       [3, 16, 37, 41, 43, 54], // #01435 (2026-12-10)
-      [2, 3, 5, 15, 34, 44], // #01434 (2026-12-08)
     ],
   },
   "6/45": {
@@ -194,9 +194,26 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
 };
 
 /**
- * Tier 2 Built-In Empirical Seed Database (Updated through Dec 11, 2026; automatically superseded by Tier 1 Live Sync)
+ * Tier 2 Built-In Empirical Seed Database (Updated through Dec 12, 2026; automatically superseded by Tier 1 Live Sync)
  */
 export const POWER_655_SEED_DRAWS: HistoricalDraw[] = [
+  {
+    id: "01436",
+    date: "2026-12-12",
+    weekday: "Saturday",
+    gameType: "6/55",
+    numbers: [3, 17, 39, 41, 42, 43],
+    bonus: 49,
+    sum: 185,
+    oddEven: "5O-1E",
+    lowHigh: "2L-4H",
+    consecPairs: 2,
+    consecDetail: "41-43",
+    jackpot1Vnd: 72_961_602_150,
+    jackpot2Vnd: 4_069_234_850,
+    jp1Winners: 0,
+    jp2Winners: 0,
+  },
   {
     id: "01435",
     date: "2026-12-10",

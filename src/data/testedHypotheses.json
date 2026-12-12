@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-11",
+    "asOfDate": "2026-12-12",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -263,6 +263,28 @@
       "testDates": ["2026-12-11"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 34d/37t (-0.48%, p=0.5336, 2.38M VND): 6/55 16d/19t -> 12d/14t (1x 4/6; avgUnionHits 1.51->1.52), 6/45 27d/28t -> 22d/23t (4/6 2->2; avgUnionHits 2.43->2.39)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 54d/57t (-12.39%, p=0.8565, 3.85M VND): 6/55 21d/25t -> 15d/17t (1x 4/6), 6/45 44d/46t -> 39d/40t (4/6 5->5)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "conviction-product-triplet-importance",
+      "family": "probabilistic-triplet-importance",
+      "gameScope": "both",
+      "description": "Replace linear ordinal-rank triWeight in generateDayForecast with mean-preserved probabilistic conviction-product triplet hit-probability weighting (wNorm[a] * wNorm[b] * wNorm[c] scaled to baseline sumOrd).",
+      "testedOnDraws": ["#01436"],
+      "testDates": ["2026-12-12"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 34d/36t (-3.17%, p=0.5987, 2.10M VND): 6/55 16d/19t -> 13d/15t (1x 4/6; avgUnionBalls 12.9->12.7, avgUnionHits 1.500->1.480), 6/45 27d/28t -> 21d/21t (4/6 2->1; avgUnionHits 2.430->2.395)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 55d/60t (-7.78%, p=0.7513, 3.69M VND): 6/55 21d/25t -> 16d/18t (1x 4/6; avgUnionHits 1.440->1.417), 6/45 44d/46t -> 39d/42t (4/6 5->4; avgUnionHits 2.409->2.391)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "factor-collinearity-damping",
+      "family": "factor-collinearity-orthogonalization",
+      "gameScope": "both",
+      "description": "Apply within-draw cross-sectional inverse-sqrt positive-correlation redundancy damping (effW[i] = weights[i] / sqrt(sum_j max(0, corr(i,j))), renormalized) to the 8 Hedge-learned factor weights in buildDynamicGameConfigForDate before compositeScore aggregation.",
+      "testedOnDraws": ["#01436"],
+      "testDates": ["2026-12-12"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 35d/39t (+4.90%, p=0.4042, 2.66M VND): 6/55 16d/19t -> 13d/16t (2x 4/6; avgMasterPoolHits 1.600->1.655, avgUnionHits 1.500->1.515), 6/45 27d/28t -> 22d/23t (4/6 2->1; avgMasterPoolHits 1.780->1.855)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 56d/64t (-1.63%, p=0.5688, 3.53M VND): 6/55 21d/25t -> 18d/22t (2x 4/6; avgMasterPoolHits 1.577->1.603, avgUnionHits 1.440->1.454), 6/45 44d/46t -> 38d/42t (4/6 5->1; avgMasterPoolHits 1.823->1.886, avgUnionHits 2.409->2.426)",
       "status": "REJECTED"
     }
   ]
