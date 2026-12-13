@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-12",
+    "asOfDate": "2026-12-13",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -285,6 +285,50 @@
       "testDates": ["2026-12-12"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 35d/39t (+4.90%, p=0.4042, 2.66M VND): 6/55 16d/19t -> 13d/16t (2x 4/6; avgMasterPoolHits 1.600->1.655, avgUnionHits 1.500->1.515), 6/45 27d/28t -> 22d/23t (4/6 2->1; avgMasterPoolHits 1.780->1.855)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 56d/64t (-1.63%, p=0.5688, 3.53M VND): 6/55 21d/25t -> 18d/22t (2x 4/6; avgMasterPoolHits 1.577->1.603, avgUnionHits 1.440->1.454), 6/45 44d/46t -> 38d/42t (4/6 5->1; avgMasterPoolHits 1.823->1.886, avgUnionHits 2.409->2.426)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "directed-lag1-markov-transition",
+      "family": "directed-markov-transition",
+      "gameScope": "both",
+      "description": "Compute an asymmetric Empirical-Bayes Laplace-smoothed Lag-1 directed transition matrix T(a -> b) = P(b in D_t | a in D_{t-1}) over strictly prior 150 draw transitions (kappa=12 prior) in buildDynamicGameConfigForDate and add a bounded zero-centered sequential transition lift adjustment (clamped to [-0.025, +0.035]) conditioned on d0 to compositeScore.",
+      "testedOnDraws": ["#01601"],
+      "testDates": ["2026-12-13"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 27d/34t (-8.55%, p=0.7211, 1.51M VND): 6/55 16d/19t -> 7d/11t (-17.54%), 6/45 27d/28t -> 20d/23t (-3.53%, 4/6 2->1; avgMasterPoolHits 1.785->1.835)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 48d/57t (-12.39%, p=0.8565, 2.86M VND): 6/55 21d/25t -> 13d/17t (-27.18%), 6/45 44d/46t -> 35d/40t (-4.13%, 4/6 5->3; avgMasterPoolHits 1.829->1.863)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "empirical-bayes-ridge-meta-learner",
+      "family": "multivariate-ridge-meta-learner",
+      "gameScope": "both",
+      "description": "Replace the univariate 36-step Top-14 multiplicative Hedge learner in buildDynamicGameConfigForDate with closed-form 8x8 Multivariate Empirical-Bayes Ridge Regression (recency-weighted 0.95^(s-1) centered covariance panel with Tikhonov shrinkage lambda=80 toward priorWeights, floor 0.02, simplex-normalized).",
+      "testedOnDraws": ["#01601"],
+      "testDates": ["2026-12-13"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 32d/35t (-5.86%, p=0.6617, 12.14M VND via 1x 5/6 on 6/45 + 2x 4/6 on 6/55): 6/55 16d/19t -> 10d/11t (avgMasterPoolHits 1.600->1.615, avgUnionHits 1.500->1.520), 6/45 27d/28t -> 22d/24t (avgMasterPoolHits 1.785->1.855)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 61d/65t (-0.09%, p=0.5195, 13.24M VND via 1x 5/6 on 6/45 + 2x 4/6 on 6/55): 6/55 21d/25t -> 20d/21t (avgMasterPoolHits 1.577->1.583, avgUnionHits 1.440->1.477), 6/45 44d/46t -> 41d/44t (avgMasterPoolHits 1.829->1.894, avgUnionHits 2.411->2.440)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "dpp-logdet-portfolio-wheel",
+      "family": "determinantal-point-process-diversity",
+      "gameScope": "both",
+      "description": "Replace ad-hoc per-ball usage step penalties (bal) in generateDayForecast's L(coreV,6,3,m) covering wheel with exact Cholesky/Schur-complement Determinantal Point Process (DPP) incremental log-determinant subspace diversity (dppBeta=180 * log(1 - sum_m <phi(B), e_m>^2)) over conviction-weighted ball indicator vectors.",
+      "testedOnDraws": ["#01601"],
+      "testDates": ["2026-12-13"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/43t (+15.65%, p=0.1895, 1.92M VND): 6/55 16d/19t -> 14d/18t (+34.93%; avgUnionHits 1.500->1.510), 6/45 27d/28t -> 24d/25t (+4.86%, 4/6 2->1)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 61d/68t (+4.52%, p=0.3740, 3.35M VND): 6/55 tied 21d/25t (+7.09%; avgUnionHits 1.440->1.446), 6/45 44d/46t -> 40d/43t (+3.06%, 4/6 5->3)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "spatial-voronoi-void-potential",
+      "family": "spatial-point-process-void",
+      "gameScope": "both",
+      "description": "Replace fixed 10-ball bucket decadeRebound in computeCausalSignalsForSlice with a continuous boundary-free Spatial Voronoi Void Potential measuring normalized nearest-anchor distance r0(b, d0) (65%) and r01(b, d0 U d1) (35%) relative to expected uniform half-gaps.",
+      "testedOnDraws": ["#01601"],
+      "testDates": ["2026-12-13"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 34d/38t (+2.21%, p=0.4682, 1.71M VND): 6/55 16d/19t -> 12d/15t (avgMasterPoolHits 1.600->1.675, avgUnionHits 1.500->1.565), 6/45 27d/28t -> 22d/23t (4/6 2->1; avgMasterPoolHits 1.785->1.795)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 56d/62t (-4.70%, p=0.6644, 12.48M VND via 1x 5/6 on 6/45): 6/55 21d/25t -> 16d/19t (avgMasterPoolHits 1.577->1.614, avgUnionHits 1.440->1.486), 6/45 44d/46t -> 40d/43t (4/6 5->1, 5/6 0->1; avgMasterPoolHits 1.829->1.840)",
       "status": "REJECTED"
     }
   ]
