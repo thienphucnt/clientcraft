@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-15",
+    "asOfDate": "2026-12-16",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -351,6 +351,28 @@
       "testDates": ["2026-12-15"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 32d/36t (-3.17%, p=0.5987, 1.83M VND): 6/55 16d/19t -> 12d/15t (+12.44%, 1x 4/6), 6/45 27d/28t -> 20d/21t (-11.92%, 4/6 2->0)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 56d/62t (-4.70%, p=0.6644, 3.29M VND): 6/55 21d/25t -> 18d/22t (-5.76%, 1x 4/6), 6/45 44d/46t -> 38d/40t (-4.13%, 4/6 5->2)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "conditional-hypergeometric-pair-pmi",
+      "family": "information-theoretic-pair-pmi",
+      "gameScope": "both",
+      "description": "Replace marginally-confounded raw pairwise co-occurrence lift (pairCoMatrix[i][j]+1)/(W*p_pair+1) inside generateDayForecast's L(coreV,6,3,m) covering wheel and Slot-5 wide hedge with exact conditional hypergeometric Pointwise Mutual Information 1 + log((c_ij + 1) / (E_ij + 1)), where E_ij = (c_i * c_j / W) * (5N / (6(N-1))), de-confounding pairwise affinity from marginal ball frequency.",
+      "testedOnDraws": ["#01602"],
+      "testDates": ["2026-12-16"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 37d/41t (+10.27%, p=0.2865, 2.83M VND): 6/55 16d/19t -> 13d/17t (+27.44%, 1x 4/6; avgUnionHits 1.495->1.500), 6/45 27d/28t -> 24d/24t (+0.66%, 4/6 2->3; avgUnionHits 2.440->2.490)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 59d/67t (+2.98%, p=0.4213, 3.81M VND): 6/55 21d/25t -> 21d/27t (+15.66%, 1x 4/6), 6/45 44d/46t -> 38d/40t (-4.13%, 4/6 5->3; avgUnionHits 2.417->2.449)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "fisher-dft-recurrence-phase",
+      "family": "spectral-fourier-periodicity",
+      "gameScope": "both",
+      "description": "Compute each ball's strictly causal 128-draw binary arrival Discrete Fourier Transform across harmonics m=5..42 (periods 3.05..25.6 draws) in buildDynamicGameConfigForDate, extract Fisher's spectral concentration g_b = max P_b(m) / sum P_b(m) above uniform noise (threshold 0.10), and apply a bounded zero-centered next-step (t=-1) cosine phase-alignment adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01602"],
+      "testDates": ["2026-12-16"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 40d/45t (+21.03%, p=0.1169, 2.47M VND): 6/55 improved 16d/19t -> 16d/20t (+49.93%, p=0.0526, 1x 4/6, 1.45M VND), while 6/45 regressed 27d/28t -> 24d/25t (+4.86%, 4/6 2->1; avgUnionHits 2.440->2.395)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 62d/69t (+6.06%, p=0.3288, 3.56M VND): 6/55 tied 21d/25t (+7.09%, 1x 4/6, 1.70M VND; avgMasterPoolHits 1.571->1.574), while 6/45 regressed 44d/46t -> 41d/44t (+5.46%, 4/6 5->2; avgUnionHits 2.417->2.380)",
       "status": "REJECTED"
     }
   ]
