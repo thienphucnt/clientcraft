@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-16",
+    "asOfDate": "2026-12-17",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -373,6 +373,28 @@
       "testDates": ["2026-12-16"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 40d/45t (+21.03%, p=0.1169, 2.47M VND): 6/55 improved 16d/19t -> 16d/20t (+49.93%, p=0.0526, 1x 4/6, 1.45M VND), while 6/45 regressed 27d/28t -> 24d/25t (+4.86%, 4/6 2->1; avgUnionHits 2.440->2.395)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 62d/69t (+6.06%, p=0.3288, 3.56M VND): 6/55 tied 21d/25t (+7.09%, 1x 4/6, 1.70M VND; avgMasterPoolHits 1.571->1.574), while 6/45 regressed 44d/46t -> 41d/44t (+5.46%, 4/6 5->2; avgUnionHits 2.417->2.380)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "weibull-renewal-dispersion-hazard",
+      "family": "renewal-process-interarrival-dispersion",
+      "gameScope": "both",
+      "description": "Estimate each ball's personalized Empirical-Bayes shrunk Weibull renewal-process inter-arrival distribution (kappa=6 prior toward geometric null mu0=N/6, var0=(1-p0)/p0^2; shape k_b=clamp(CV_b^-1.086, 0.65, 1.65), scale lambda_b=muHat/Gamma(1+1/k_b)) over strictly prior 150 draws in buildDynamicGameConfigForDate, and add a bounded zero-centered log hazard ratio adjustment (clamped to [-0.025, +0.035]) at current elapsed waiting time t=skipGap+1 to compositeScore.",
+      "testedOnDraws": ["#01438"],
+      "testDates": ["2026-12-17"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 36d/39t (+4.90%, p=0.4042, 2.35M VND): 6/55 16d/19t -> 12d/14t (+4.95%, 2x 4/6; avgMasterPoolHits 1.590->1.610), 6/45 27d/28t -> 24d/25t (+4.86%, 4/6 2->0; avgMasterPoolHits 1.790->1.860, avgUnionHits 2.440->2.415)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 58d/62t (-4.70%, p=0.6644, 3.37M VND): 6/55 21d/25t -> 15d/17t (-27.18%, 2x 4/6; avgMasterPoolHits 1.571->1.574, avgUnionHits 1.434->1.449), 6/45 44d/46t -> 43d/45t (+7.85%, 4/6 5->1; avgMasterPoolHits 1.834->1.869, avgUnionHits 2.417->2.383)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "simplicial-triplet-hypergraph-closure",
+      "family": "higher-order-simplicial-hypergraph",
+      "gameScope": "both",
+      "description": "Compute exact conditional 3-body simplicial hypergraph closure over strictly prior 300 draws conditioned on all C(6,2)=15 co-occurring anchor pairs in d0 (weight 1.0) and d1 (weight 0.5) in buildDynamicGameConfigForDate, measuring pure 3-way log-lift log((obs3+1)/(exp3+1)) de-confounded from observed pair counts via conditional probability 4/(N-2), zero-centered and added as a bounded adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01438"],
+      "testDates": ["2026-12-17"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 33d/35t (-5.86%, p=0.6617, 2.75M VND): 6/55 16d/19t -> 11d/13t (-2.55%, 2x 4/6; avgMasterPoolHits 1.590->1.635, avgUnionHits 1.490->1.485), 6/45 27d/28t -> 22d/22t (-7.73%, 4/6 2->2; avgMasterPoolHits 1.790->1.795, avgUnionHits 2.440->2.390)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 51d/55t (-15.46%, p=0.9076, 4.01M VND): 6/55 21d/25t -> 16d/19t (-18.61%, 2x 4/6; avgMasterPoolHits 1.571->1.580, avgUnionHits 1.434->1.417), 6/45 44d/46t -> 35d/36t (-13.72%, 4/6 5->4; avgUnionHits 2.417->2.377)",
       "status": "REJECTED"
     }
   ]
