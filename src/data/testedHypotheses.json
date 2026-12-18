@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-17",
+    "asOfDate": "2026-12-18",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -395,6 +395,28 @@
       "testDates": ["2026-12-17"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 33d/35t (-5.86%, p=0.6617, 2.75M VND): 6/55 16d/19t -> 11d/13t (-2.55%, 2x 4/6; avgMasterPoolHits 1.590->1.635, avgUnionHits 1.490->1.485), 6/45 27d/28t -> 22d/22t (-7.73%, 4/6 2->2; avgMasterPoolHits 1.790->1.795, avgUnionHits 2.440->2.390)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 51d/55t (-15.46%, p=0.9076, 4.01M VND): 6/55 21d/25t -> 16d/19t (-18.61%, 2x 4/6; avgMasterPoolHits 1.571->1.580, avgUnionHits 1.434->1.417), 6/45 44d/46t -> 35d/36t (-13.72%, 4/6 5->4; avgUnionHits 2.417->2.377)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "hawkes-exponential-self-excitation",
+      "family": "hawkes-self-exciting-point-process",
+      "gameScope": "both",
+      "description": "Estimate each ball's strictly causal Empirical-Bayes shrunk discrete Hawkes self-excitation parameter alpha_b (kappa=6 shrinkage of empirical 1..4-draw burst follow-up rate minus ball-baseline burst expectation over strictly prior 150 draws) in buildDynamicGameConfigForDate, couple alpha_b with current exponentially-decayed arrival excitation E_b(t) = sum_{j<16} I(b in D_j) * exp(-0.45*j), zero-center across all N balls, and add a bounded adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01603"],
+      "testDates": ["2026-12-18"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 35d/38t (+2.21%, p=0.4682, 2.81M VND): 6/55 16d/19t -> 13d/16t (+19.94%, 3x 4/6, 2.15M VND; avgMasterPoolHits 1.590->1.600, avgUnionHits 1.490->1.505), 6/45 27d/28t -> 22d/22t (-7.73%, 4/6 2->0; avgMasterPoolHits 1.785->1.795, avgUnionHits 2.430->2.355)",
+      "oos700Delta": "Improved combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 66d/72t (+10.67%, p=0.2101, 4.82M VND): 6/55 tied 21d/25t (+7.09%, 3x 4/6, 2.60M VND), 6/45 improved 44d/46t -> 45d/47t (+12.65%, 4/6 5->3); failed strict dual-window non-regression gate due to 400d regression",
+      "status": "REJECTED"
+    },
+    {
+      "id": "order-statistic-gap-entropy-typicality",
+      "family": "order-statistic-spacing-entropy",
+      "gameScope": "both",
+      "description": "Compute each candidate 6-ball ticket's normalized 7-gap boundary-augmented Shannon spacing entropy H(B) = -sum_k p_k ln(p_k) / ln(7) over p_k = Delta_k / (N+1) inside generateDayForecast, compare against strictly causal prior-150 empirical AEP mean mu_H and SD sigma_H, and add a bounded Gaussian typicality bonus (+40 * exp(-0.5 * ((H(B) - mu_H) / sigma_H)^2)) to both the Core covering wheel and Slot-5 wide hedge block objectives.",
+      "testedOnDraws": ["#01603"],
+      "testDates": ["2026-12-18"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/41t (+10.27%, p=0.2865, 2.81M VND): 6/55 16d/19t -> 14d/16t (+19.94%, 1x 4/6, 1.25M VND; avgUnionHits 1.490->1.500), 6/45 27d/28t -> 24d/25t (+4.86%, 4/6 2->3, 1.56M VND; avgUnionHits 2.430->2.385)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 58d/63t (-3.17%, p=0.6174, 3.59M VND): 6/55 21d/25t -> 20d/22t (-5.76%, 1x 4/6, 1.55M VND), 6/45 44d/46t -> 38d/41t (-1.73%, 4/6 5->3, 2.04M VND; avgUnionHits 2.417->2.357)",
       "status": "REJECTED"
     }
   ]

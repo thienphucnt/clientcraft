@@ -1,9 +1,9 @@
 {
   "lastAuditedPowerDrawId": "01438",
   "lastAuditedPowerDrawDate": "2026-12-17",
-  "lastAuditedMegaDrawId": "01602",
-  "lastAuditedMegaDrawDate": "2026-12-16",
-  "lastAuditedAtIct": "2026-12-17 19:10:00",
+  "lastAuditedMegaDrawId": "01603",
+  "lastAuditedMegaDrawDate": "2026-12-18",
+  "lastAuditedAtIct": "2026-12-18 23:28:00",
   "engineVersion": "v4.1-deterministic-covering",
   "recentAudits": [
     {
@@ -440,6 +440,18 @@
         "Verified pre-synced Power 6/55 #01438 (2026-12-17, JP1 80.14B VND, JP2 4.87B VND, 0 winners) and post-#01438 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
         "Verified UI & API fallback dates/draw floors updated to 2026-12-17 / #01438 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
         "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (65d/71t, +9.13% lift, p=0.2464) OOS holdout gate; rejected weibull-renewal-dispersion-hazard and simplicial-triplet-hypergraph-closure perturbations that regressed OOS and retained clean v4.1 engine"
+      ]
+    },
+    {
+      "gameType": "6/45",
+      "drawId": "01603",
+      "date": "2026-12-18",
+      "numbers": [2, 10, 25, 29, 41, 44],
+      "finding": "Honest OOS-gated Focused Friday post-mortem (#01603: 02-10-25-29-41-44, Sum=151 [+0.43σ], 3O-3E, 2L-4H, 0 consecPairs, JP1=15.36B VND [0 winners]): Rebounding cleanly out of #01602's middle-cluster concentration (07-14-20-33-37-38, which packed 5/6 winners into Decades 11-20 & 31-40 while leaving Decades 21-30 and 41-45 completely empty), #01603 drew 4/6 winners from those exact two empty decades (25, 29 in 21-30; 41, 44 in 41-45) plus 2 Decade 01-10 rebounds (02, 10) and zero balls from Decades 11-20 or 31-40. Pre-draw live-history 14-Ball Master Pool ([15, 38, 33, 14, 43, 37, 29, 13, 30, 36, 20, 6, 42, 44]) captured 2/6 exact main winners (29 at rank #7 & 44 at rank #14), while Cold-12 captured 3/6 overdue winners (25 at Cold-12 #1 [skip=15, survivalRebound=0.985, overall rank #28], 10 at Cold-12 #6 [skip=11, survivalRebound=0.895, rank #24 inside Top-24 hotPool], and 41 at Cold-12 #10 [skip=20, overall rank #36]). Across the 5x6 standard tickets (16 unique union balls, 50,000 VND outlay, 0 VND won): Slot 3 DELTA_SYSTEM [06-15-20-29-30-44] hit 2/6 [29, 44] + 1xNear±1 [30->29]; Slot 4 GOLDEN_EQUILIBRIUM [14-15-29-33-36-38] hit 1/6 [29]; Slot 2 COLD_REBOUND [06-14-30-33-37-43] hit 0/6 + 2xNear±1 [30->29, 43->44]; Slot 1 HOT_MOMENTUM [13-15-20-37-38-43] hit 0/6 + 1xNear±1 [43->44]; and Slot 5 ANTI_SPLIT_EV [07-13-15-23-36-40] hit 0/6 + 1xNear±1 [40->41] (5 total ±1 near-misses). Structural genesis featured 4 Empty-Decade Rebound winners into #01602's empty Decades 21-30 (29 Lag-2 carryover from #01601 at lagRepeat=0.72, shortSurge=0.741, decadeRebound=0.817; 25 Cold-12 #1 peak Lo-Gan rebound at skip=15, survivalRebound=0.985, decadeRebound=0.817) and 41-45 (44 +1 Lag-2 neighbor off #01601's 43 at skip=3, companionLift=0.664; 41 Cold-12 #10 deep Lo-Gan rebound & -1 off #01601's 42 at skip=20), alongside Decade 01-10 rebounds 10 (Cold-12 #6, skip=11, survivalRebound=0.895, decadeRebound=0.729) and 02 (rested skip=7, decadeRebound=0.729). Tested two genuinely novel hypotheses from untried mathematical families against the 400-draw (43d/47t, +26.41% lift, p=0.0672; 6/55 16d/19t +42.43%; 6/45 27d/28t +17.44%) and 700-draw (65d/71t, +9.13% lift, p=0.2464; 6/55 21d/25t +7.09%; 6/45 44d/46t +10.25%) strictly unseen OOS holdout gate: (1) hawkes-exponential-self-excitation (Empirical-Bayes shrunk discrete Hawkes 1..4-draw burst self-excitation parameter alpha_b coupled with exponentially-decayed arrival intensity E_b(t) over prior 150 draws) improved 700d OOS to 66d/72t (+10.67%, p=0.2101, 4.82M VND; 6/55 tied 21d/25t with 3x 4/6, 6/45 45d/47t) yet regressed 400d OOS across both games to 35d/38t (+2.21%), failing the strict dual-window gate; and (2) order-statistic-gap-entropy-typicality (normalized 7-gap boundary-augmented Shannon spacing entropy AEP typicality bonus in generateDayForecast) regressed both 400d (38d/41t, +10.27%) and 700d (58d/63t, -3.17%) across both games. Per strict anti-overfitting guardrails, preserved v4.1 engine code unchanged and verified pre-synced #01603 empirical seed + 36-step damped Hedge recalibration (survivalRebound +0.56% -> 19.96%, bridgeMidpoint +0.17% -> 9.44%, decadeRebound +0.17% -> 4.92%, shortSurge +0.07% -> 13.79%, lagRepeat -0.09% -> 13.67%, multiHorizon -0.13% -> 12.05%, neighborMagnet -0.33% -> 11.74%, companionLift -0.42% -> 14.44%).",
+      "evolvedChanges": [
+        "Verified pre-synced Mega 6/45 #01603 (2026-12-18, JP1 15.36B VND, 0 winners) and post-#01603 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
+        "Verified UI & API fallback dates/draw floors updated to 2026-12-18 / #01603 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
+        "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (65d/71t, +9.13% lift, p=0.2464) OOS holdout gate; rejected hawkes-exponential-self-excitation (regressed 400d despite 700d lift) and order-statistic-gap-entropy-typicality perturbations and retained clean v4.1 engine"
       ]
     }
   ]
