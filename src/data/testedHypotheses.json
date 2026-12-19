@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-18",
+    "asOfDate": "2026-12-19",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -417,6 +417,28 @@
       "testDates": ["2026-12-18"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/41t (+10.27%, p=0.2865, 2.81M VND): 6/55 16d/19t -> 14d/16t (+19.94%, 1x 4/6, 1.25M VND; avgUnionHits 1.490->1.500), 6/45 27d/28t -> 24d/25t (+4.86%, 4/6 2->3, 1.56M VND; avgUnionHits 2.430->2.385)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 58d/63t (-3.17%, p=0.6174, 3.59M VND): 6/55 21d/25t -> 20d/22t (-5.76%, 1x 4/6, 1.55M VND), 6/45 44d/46t -> 38d/41t (-1.73%, 4/6 5->3, 2.04M VND; avgUnionHits 2.417->2.357)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "rmt-marchenko-pastur-pair-denoising",
+      "family": "random-matrix-spectral-denoising",
+      "gameScope": "both",
+      "description": "Replace noisy finite-sample 150-draw Laplace pairwise lift in generateDayForecast's Core covering wheel and Slot-5 wide hedge with Laloux-Cizeau-Bouchaud-Potters (1999) Random Matrix Theory Marchenko-Pastur spectral correlation cleaning (keeping only eigenmodes above lambda_+ = (1 + sqrt(N/T))^2 via power iteration with Hotelling deflation, replacing bulk eigenvalues with trace-preserving lambda_bulk, and scaling cleaned off-diagonal correlations by 0.5*sqrt(T)).",
+      "testedOnDraws": ["#01439"],
+      "testDates": ["2026-12-19"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 35d/39t (+4.90%, p=0.4042, 2.73M VND): 6/55 16d/19t -> 11d/15t (+12.44%, 1x 4/6, 1.20M VND; avgUnionHits 1.495->1.510), 6/45 27d/28t -> 24d/24t (+0.66%, 4/6 2->3, 1.53M VND; avgUnionHits 2.430->2.470)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 54d/60t (-7.78%, p=0.7513, 3.75M VND): 6/55 21d/25t -> 17d/21t (-10.04%, 1x 4/6, 1.50M VND; avgUnionHits 1.437->1.446), 6/45 44d/46t -> 37d/39t (-6.53%, 4/6 5->4, 2.25M VND; avgUnionHits 2.417->2.463)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "wasserstein-cdf-transport-reversion",
+      "family": "optimal-transport-cdf-reversion",
+      "gameScope": "both",
+      "description": "Compute strictly causal 1D Wasserstein-1 (Earth Mover's) CDF distance W1 between the weighted prior 3-draw empirical distribution ([0.55, 0.30, 0.15]) and discrete uniform CDF F_U(x)=x/N in buildDynamicGameConfigForDate, activate a proportional Gaussian-kernel order-statistic density-deficit potential (bandwidth h=N/12 relative to uniform order-statistic expectations Q_U(k)=k(N+1)/7) when W1>0.065, zero-center/standardize across N balls, and add a bounded adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01439"],
+      "testDates": ["2026-12-19"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/41t (+10.27%, p=0.2865, 1.80M VND): 6/55 16d/19t -> 13d/15t (+12.44%, 0.75M VND; avgMasterPoolHits 1.590->1.595), 6/45 27d/28t -> 25d/26t (+9.05%, 4/6 2->1, 1.05M VND; avgMasterPoolHits 1.785->1.810, avgUnionHits 2.430->2.415)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 57d/63t (-3.17%, p=0.6174, 2.60M VND): 6/55 21d/25t -> 19d/22t (-5.76%, 1.10M VND; avgMasterPoolHits 1.571->1.563), 6/45 44d/46t -> 38d/41t (-1.73%, 4/6 5->1, 1.50M VND; avgMasterPoolHits 1.834->1.854, avgUnionHits 2.417->2.406)",
       "status": "REJECTED"
     }
   ]
