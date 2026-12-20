@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-19",
+    "asOfDate": "2026-12-20",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -439,6 +439,50 @@
       "testDates": ["2026-12-19"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/41t (+10.27%, p=0.2865, 1.80M VND): 6/55 16d/19t -> 13d/15t (+12.44%, 0.75M VND; avgMasterPoolHits 1.590->1.595), 6/45 27d/28t -> 25d/26t (+9.05%, 4/6 2->1, 1.05M VND; avgMasterPoolHits 1.785->1.810, avgUnionHits 2.430->2.415)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 57d/63t (-3.17%, p=0.6174, 2.60M VND): 6/55 21d/25t -> 19d/22t (-5.76%, 1.10M VND; avgMasterPoolHits 1.571->1.563), 6/45 44d/46t -> 38d/41t (-1.73%, 4/6 5->1, 1.50M VND; avgMasterPoolHits 1.834->1.854, avgUnionHits 2.417->2.406)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "poisson-binomial-inclusion-exclusion-wheel",
+      "family": "poisson-binomial-prize-probability",
+      "gameScope": "both",
+      "description": "Compute exact per-ball calibrated probabilities p_b = min(0.85, 6*w_b/sum(w)) in generateDayForecast, evaluate exact 6-step Poisson-Binomial DP prize probability P(|B cap D| >= 3) and exact 3-partition conditional joint-win overlap penalty sum_{k<s} P(|B cap D|>=3 and |B_k cap D|>=3) against already-selected tickets, and add the scaled first-order Inclusion-Exclusion marginal prize-draw probability gain (+3500 * deltaP) to both Core covering wheel and Slot-5 wide hedge block objectives.",
+      "testedOnDraws": ["#01604"],
+      "testDates": ["2026-12-20"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 35d/38t (+2.21%, p=0.4682, 2.16M VND): 6/55 16d/19t -> 13d/15t (+12.44%, 1x 4/6, 1.20M VND; avgUnionBalls 12.9->13.0, avgUnionHits 1.495->1.510), 6/45 27d/28t -> 22d/23t (-3.53%, 4/6 2->1, 0.96M VND; avgUnionBalls 17.6->18.4, avgUnionHits 2.430->2.505)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 60d/65t (-0.09%, p=0.5195, 3.65M VND): 6/55 21d/25t -> 20d/22t (-5.76%, 1x 4/6, 1.55M VND; avgUnionHits 1.437->1.446), 6/45 44d/46t -> 40d/43t (+3.06%, 4/6 5->3, 2.10M VND; avgUnionBalls 17.6->18.4, avgUnionHits 2.423->2.506)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "sequential-sprt-cusum-regime",
+      "family": "sequential-cusum-changepoint",
+      "gameScope": "both",
+      "description": "Run strictly causal chronological Page's Sequential Probability Ratio Test (SPRT) CUSUM change-point recursion S_b(t) = max(0, S_b(t-1) + log-likelihood ratio of p1=1.45*p0 vs p0=6/N) across the prior 150 draws in buildDynamicGameConfigForDate, cross-sectionally standardize across all N balls, and add a bounded regime-shift adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01604"],
+      "testDates": ["2026-12-20"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 34d/42t (+12.96%, p=0.2351, 2.65M VND): 6/55 lifted winning tickets 16d/19t -> 13d/20t (+49.93%, p=0.0526, 1x 4/6, 1.45M VND; avgMasterPoolHits 1.590->1.595), while 6/45 regressed 27d/28t -> 21d/22t (-7.73%, 4/6 2->2, 1.20M VND; avgMasterPoolHits 1.790->1.805, avgUnionHits 2.430->2.365)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 59d/69t (+6.06%, p=0.3288, 3.87M VND): 6/55 lifted winning tickets 21d/25t -> 20d/27t (+15.66%, 1x 4/6, 1.80M VND), while 6/45 regressed 44d/46t -> 39d/42t (+0.66%, 4/6 5->3, 2.07M VND; avgUnionHits 2.423->2.357)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "dynamic-model-averaging-bma",
+      "family": "dynamic-model-averaging-dma",
+      "gameScope": "both",
+      "description": "Replace the 36-step discrete Top-14 multiplicative Hedge learner in buildDynamicGameConfigForDate with Raftery-Karny-Ettler (2010) Dynamic Model Averaging (DMA) using exact Boltzmann/Gibbs predictive distributions P_k(b) proportional to exp(2.0*f_k(b)), strictly proper multinomial log-likelihood Bayes updates across winning balls (+0.5 bonus on 6/55), geometric power forgetting gamma=0.96, and 1.5%/step Empirical-Bayes prior anchoring.",
+      "testedOnDraws": ["#01604"],
+      "testDates": ["2026-12-20"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/41t (+10.27%, p=0.2865, 1.49M VND): 6/55 regressed 16d/19t -> 12d/13t (-2.55%, 0.65M VND; avgMasterPoolHits 1.590->1.505) as smooth experts starved sparse impulse signals, while 6/45 lifted avgMasterPoolHits 1.790->1.945 and tied 26d/28t (+17.44%, 4/6 2->0, 0.84M VND)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 60d/67t (+2.98%, p=0.4213, 2.68M VND): 6/55 regressed 21d/25t -> 17d/20t (-14.33%, 1.00M VND; avgMasterPoolHits 1.571->1.477), while 6/45 lifted avgMasterPoolHits 1.843->1.949 and tickets 44d/46t -> 43d/47t (+12.65%, p=0.2262, 4/6 5->1, 1.68M VND)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "negative-hypergeometric-order-stat-likelihood",
+      "family": "order-statistic-marginal-likelihood",
+      "gameScope": "both",
+      "description": "Precompute exact Negative-Hypergeometric marginal order-statistic log-probabilities ln P(X_(k) = x) = ln C(x-1,k-1) + ln C(N-x,6-k) - ln C(N,6) for k=1..6 in generateDayForecast, evaluate each candidate 6-ball block's geometric-mean positional likelihood ratio exp((sum_k ln P(X_(k)=b_k) - modalLogSum) / 6) in (0, 1], and add a bounded +45 * osScore positional typicality bonus to both Core covering wheel and Slot-5 wide hedge block objectives.",
+      "testedOnDraws": ["#01604"],
+      "testDates": ["2026-12-20"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 35d/40t (+7.58%, p=0.3432, 2.24M VND): 6/55 16d/19t -> 13d/16t (+19.94%, 1x 4/6, 1.25M VND; avgUnionHits 1.495->1.490), 6/45 27d/28t -> 22d/24t (+0.66%, 4/6 2->1, 0.99M VND; avgUnionHits 2.430->2.415)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 57d/64t (-1.63%, p=0.5688, 3.91M VND): 6/55 21d/25t -> 19d/23t (-1.48%, 1x 4/6, 1.60M VND; avgUnionHits 1.437->1.429), 6/45 44d/46t -> 38d/41t (-1.73%, 4/6 5->4, 2.31M VND; avgUnionHits 2.423->2.414)",
       "status": "REJECTED"
     }
   ]
