@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-20",
+    "asOfDate": "2026-12-22",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -483,6 +483,28 @@
       "testDates": ["2026-12-20"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 35d/40t (+7.58%, p=0.3432, 2.24M VND): 6/55 16d/19t -> 13d/16t (+19.94%, 1x 4/6, 1.25M VND; avgUnionHits 1.495->1.490), 6/45 27d/28t -> 22d/24t (+0.66%, 4/6 2->1, 0.99M VND; avgUnionHits 2.430->2.415)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 57d/64t (-1.63%, p=0.5688, 3.91M VND): 6/55 21d/25t -> 19d/23t (-1.48%, 1x 4/6, 1.60M VND; avgUnionHits 1.437->1.429), 6/45 44d/46t -> 38d/41t (-1.73%, 4/6 5->4, 2.31M VND; avgUnionHits 2.423->2.414)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "kalman-local-linear-trend-filter",
+      "family": "state-space-kalman-trend",
+      "gameScope": "both",
+      "description": "Run a strictly causal 2-state Local Linear Trend Kalman filter [mu_t, v_t] (damped velocity persistence phi=0.92, process noise q_mu=1e-5, q_v=2e-7, Bernoulli observation variance R=p0*(1-p0) with shared Riccati recursion) chronologically across the prior 120 draws in buildDynamicGameConfigForDate, cross-sectionally standardize the one-step-ahead MMSE excess intensity (mu_T + phi*v_T - p0) across all N balls, and add a bounded adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01440"],
+      "testDates": ["2026-12-22"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 35d/41t (+10.27%, p=0.2865, 3.05M VND): 6/55 16d/19t -> 13d/19t (+42.43%, 2x 4/6, 1.85M VND; avgMasterPoolHits 1.590->1.595), 6/45 27d/28t -> 22d/22t (-7.73%, 4/6 2->2, 1.20M VND; avgMasterPoolHits 1.790->1.835, avgUnionHits 2.430->2.365)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 53d/59t (-9.31%, p=0.7900, 3.96M VND): 6/55 21d/25t -> 18d/24t (+2.81%, 2x 4/6, 2.10M VND), 6/45 44d/46t -> 35d/35t (-16.11%, 4/6 5->3, 1.86M VND; avgMasterPoolHits 1.843->1.877, avgUnionHits 2.423->2.371)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "johnson-riesz-codeword-packing",
+      "family": "johnson-scheme-codeword-packing",
+      "gameScope": "both",
+      "description": "Add a constant-weight coding theory Johnson-scheme discrete Riesz s=2 repulsive packing energy penalty (-900 * sum_j (1/(6 - |B cap C_j|)^2 - 1/36)) between each candidate 6-ball block and already-selected tickets inside generateDayForecast's Core covering wheel and Mega 6/45 Slot-5 wide hedge to smoothly maximize pairwise Johnson-graph distance within the overlap cap.",
+      "testedOnDraws": ["#01440"],
+      "testDates": ["2026-12-22"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 42d/46t (+23.72%, p=0.0894, 1.72M VND): 6/55 regressed 16d/19t -> 14d/17t (+27.44%, 0.85M VND; avgUnionBalls 12.9->13.0, avgUnionHits 1.495->1.510), while 6/45 improved 27d/28t -> 28d/29t (+21.63%, p=0.1689, 4/6 2->0, 0.87M VND; avgUnionBalls 17.6->18.6, avgUnionHits 2.430->2.565)",
+      "oos700Delta": "Improved combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 67d/72t (+10.67%, p=0.2101, 3.24M VND): 6/55 jumped 21d/25t -> 24d/27t (+15.66%, p=0.2505, 1.35M VND; avgUnionBalls 12.9->13.0, avgUnionHits 1.437->1.446), while 6/45 regressed 44d/46t -> 43d/45t (+7.85%, 4/6 5->2, 1.89M VND; avgUnionBalls 17.6->18.6, avgUnionHits 2.423->2.557); failed strict dual-window non-regression gate",
       "status": "REJECTED"
     }
   ]

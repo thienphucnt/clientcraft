@@ -1,9 +1,9 @@
 {
-  "lastAuditedPowerDrawId": "01439",
-  "lastAuditedPowerDrawDate": "2026-12-19",
+  "lastAuditedPowerDrawId": "01440",
+  "lastAuditedPowerDrawDate": "2026-12-22",
   "lastAuditedMegaDrawId": "01604",
   "lastAuditedMegaDrawDate": "2026-12-20",
-  "lastAuditedAtIct": "2026-12-20 19:12:00",
+  "lastAuditedAtIct": "2026-12-22 19:10:00",
   "engineVersion": "v4.1-deterministic-covering",
   "recentAudits": [
     {
@@ -477,6 +477,19 @@
         "Verified pre-synced Mega 6/45 #01604 (2026-12-20, JP1 17.16B VND, 0 winners) and post-#01604 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
         "Verified UI & API fallback dates/draw floors updated to 2026-12-20 / #01604 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
         "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (65d/71t, +9.13% lift, p=0.2464) OOS holdout gate across WeeklyDeep 4-hypothesis sweep; rejected poisson-binomial-inclusion-exclusion-wheel, sequential-sprt-cusum-regime, dynamic-model-averaging-bma, and negative-hypergeometric-order-stat-likelihood and retained clean v4.1 engine"
+      ]
+    },
+    {
+      "gameType": "6/55",
+      "drawId": "01440",
+      "date": "2026-12-22",
+      "numbers": [5, 18, 19, 21, 44, 45],
+      "bonus": 34,
+      "finding": "Honest OOS-gated Focused Tuesday post-mortem (#01440: 05-18-19-21-44-45 + Bonus 34, Sum=152 [-0.43σ], 4O-2E, 4L-2H, 2 consecPairs [18-19, 44-45], JP1=83.48B VND [0 winners], JP2=5.24B VND [0 winners]): Extending the extraordinary 5-draw empty-decade rebound wave across both games, #01440 packed 4/6 main winners + JP2 Bonus directly into #01439's three empty decades (11-20: 18, 19; 41-50: 44, 45; 31-40: JP2 Bonus 34) while mean-reverting back into the central Gaussian sum corridor (-0.43σ) off #01439's low-sum dip (-1.70σ). Pre-draw live-history 14-Ball Master Pool ([39, 14, 23, 44, 53, 55, 9, 52, 2, 3, 34, 8, 5, 27]) and Core-13 L(13,6,3,5) 5x6 standard tickets (13 unique union balls, 50,000 VND outlay, 0 VND won) captured 2/6 exact main winners (44 at rank #4 & 05 at rank #13) + JP2 Bonus (34 at rank #11), while Cold-12 captured 2 additional overdue winners (19 at Cold-12 #2 [skip=18, survivalRebound=0.800] & 45 at Cold-12 #11 [skip=12, survivalRebound=0.603]): Slot 5 ANTI_SPLIT_EV [03-05-34-39-44-53] hit 2/6 Main [05, 44] + JP2 Bonus [34] (3/7 total ball matches); Slot 3 DELTA_SYSTEM [02-03-05-14-44-55] hit 2/6 Main [05, 44]; Slot 4 GOLDEN_EQUILIBRIUM [09-14-23-34-44-52] hit 1/6 Main [44] + JP2 Bonus [34]; and Slots 1 HOT_MOMENTUM & 2 COLD_REBOUND recorded 0/6 (0 main-ball ±1 near-misses). Structural genesis featured 4 Empty-Decade Rebound main winners + Bonus into #01439's empty decades 11-20 (18 rested skip=10, companionLift=0.706, multiHorizon=0.603, decadeRebound=0.732; 19 Cold-12 #2 at peak deep Lo-Gan skip=18, survivalRebound=0.800, decadeRebound=0.732, forming 18-19), 41-50 (44 rank #4 Lag-2 carryover from #01438 at lagRepeat=0.720, companionLift=0.973, survivalRebound=0.720, decadeRebound=0.732; 45 Cold-12 #11 +1 Lag-2 neighbor off #01438's 44 at skip=12, neighborMagnet=0.420, decadeRebound=0.732, forming 44-45), and 31-40 (JP2 Bonus 34 rank #11 Lag-3 repeat from #01437 at shortSurge=0.780, companionLift=0.786, multiHorizon=0.745, decadeRebound=0.732), alongside 3-draw sandwich/neighbor pivot 05 (rank #13, -1 off #01439's 06 & +1 off #01437's 04, neighborMagnet=0.620, bridgeMidpoint=0.240, companionLift=0.786) and rested 21 (skip=6, companionLift=0.706). Tested two genuinely novel hypotheses from untried mathematical families against the 400-draw (43d/47t, +26.41% lift, p=0.0672; 6/55 16d/19t +42.43%; 6/45 27d/28t +17.44%) and 700-draw (65d/71t, +9.13% lift, p=0.2464; 6/55 21d/25t +7.09%; 6/45 44d/46t +10.25%) strictly unseen OOS holdout gate: (1) kalman-local-linear-trend-filter (strictly causal 2-state Local Linear Trend Kalman filter [mu_t, v_t] with phi=0.92 across prior 120 draws in buildDynamicGameConfigForDate) added 2x 4/6 on 6/55 (1.85M/2.10M VND) yet regressed combined OOS to 35d/41t (+10.27%) on 400d and 53d/59t (-9.31%) on 700d; and (2) johnson-riesz-codeword-packing (constant-weight coding theory Johnson-scheme Riesz s=2 repulsive packing energy in generateDayForecast) improved combined 700d to 67d/72t (+10.67%, p=0.2101; 6/55 jumping 21d/25t -> 24d/27t) and 6/45 200d (27d/28t -> 28d/29t) yet regressed 6/55 200d (16d/19t -> 14d/17t), 6/45 350d (44d/46t -> 43d/45t), and combined 400d (43d/47t -> 42d/46t), failing the strict dual-window non-regression gate. Per strict anti-overfitting guardrails, preserved v4.1 engine code unchanged and verified pre-synced #01440 empirical seed + 36-step damped Hedge recalibration (multiHorizon +0.42% -> 11.14%, survivalRebound +0.09% -> 15.76%, companionLift +0.08% -> 12.02%, decadeRebound +0.07% -> 6.37%, shortSurge -0.04% -> 12.93%, lagRepeat -0.16% -> 18.37%, neighborMagnet -0.22% -> 12.31%, bridgeMidpoint -0.24% -> 11.10%).",
+      "evolvedChanges": [
+        "Verified pre-synced Power 6/55 #01440 (2026-12-22, JP1 83.48B VND, JP2 5.24B VND, 0 winners) and post-#01440 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
+        "Verified UI & API fallback dates/draw floors updated to 2026-12-22 / #01440 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
+        "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (65d/71t, +9.13% lift, p=0.2464) OOS holdout gate; rejected kalman-local-linear-trend-filter and johnson-riesz-codeword-packing (improved 700d to 67d/72t but failed 400d/dual-game non-regression) and retained clean v4.1 engine"
       ]
     }
   ]
