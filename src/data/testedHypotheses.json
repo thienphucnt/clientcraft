@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-22",
+    "asOfDate": "2026-12-23",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -505,6 +505,28 @@
       "testDates": ["2026-12-22"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 42d/46t (+23.72%, p=0.0894, 1.72M VND): 6/55 regressed 16d/19t -> 14d/17t (+27.44%, 0.85M VND; avgUnionBalls 12.9->13.0, avgUnionHits 1.495->1.510), while 6/45 improved 27d/28t -> 28d/29t (+21.63%, p=0.1689, 4/6 2->0, 0.87M VND; avgUnionBalls 17.6->18.6, avgUnionHits 2.430->2.565)",
       "oos700Delta": "Improved combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 67d/72t (+10.67%, p=0.2101, 3.24M VND): 6/55 jumped 21d/25t -> 24d/27t (+15.66%, p=0.2505, 1.35M VND; avgUnionBalls 12.9->13.0, avgUnionHits 1.437->1.446), while 6/45 regressed 44d/46t -> 43d/45t (+7.85%, 4/6 5->2, 1.89M VND; avgUnionBalls 17.6->18.6, avgUnionHits 2.423->2.557); failed strict dual-window non-regression gate",
+      "status": "REJECTED"
+    },
+    {
+      "id": "adahedge-mixability-adaptive-lr",
+      "family": "adahedge-online-learning",
+      "gameScope": "both",
+      "description": "Replace the fixed learning rate (lr=0.12) in buildDynamicGameConfigForDate's 36-step Hedge meta-learner with AdaHedge (de Rooij et al., JMLR 2014) adaptive learning rate eta_t = min(0.6, 0.04*ln(8)/(Delta_{t-1}+0.15)) driven by exact per-round cumulative mixability gap delta_t = ln(sum_k w_k exp(eta*g_k))/eta - sum_k w_k g_k.",
+      "testedOnDraws": ["#01605"],
+      "testDates": ["2026-12-23"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 33d/37t (-0.48%, p=0.5336, 1.66M VND): 6/55 16d/19t -> 11d/14t (+4.95%, 0.70M VND; avgMasterPoolHits 1.590->1.640, avgUnionHits 1.495->1.515), 6/45 27d/28t -> 22d/23t (-3.53%, 4/6 2->1, 0.96M VND; avgMasterPoolHits 1.795->1.800, avgUnionHits 2.435->2.390)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 60d/65t (-0.09%, p=0.5195, 3.72M VND): 6/55 21d/25t -> 18d/21t (-10.04%, 1.05M VND; avgMasterPoolHits 1.571->1.594, avgUnionHits 1.437->1.440), 6/45 44d/46t -> 42d/44t (+5.46%, 4/6 5->5, 2.67M VND; avgMasterPoolHits 1.840->1.817, avgUnionHits 2.420->2.363)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "kirchhoff-laplacian-spanning-tree-cohesion",
+      "family": "algebraic-graph-kirchhoff-cohesion",
+      "gameScope": "both",
+      "description": "Replace arithmetic pairwise edge-sum pLift inside generateDayForecast's Core covering wheel and Mega 6/45 Slot-5 wide hedge with Cayley-normalized Kirchhoff Matrix-Tree Laplacian spanning-tree spectral cohesion 15*(det(L_5x5)/1296)^(1/5) via exact 5x5 Cholesky factorization of each candidate 6-ball block's induced co-occurrence subgraph to penalize star-hub articulation bottlenecks.",
+      "testedOnDraws": ["#01605"],
+      "testDates": ["2026-12-23"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/42t (+12.96%, p=0.2351, 2.07M VND): 6/55 16d/19t -> 14d/18t (+34.93%, 1x 4/6, 1.35M VND; avgUnionHits 1.495->1.495), 6/45 27d/28t -> 24d/24t (+0.66%, 4/6 2->0, 0.72M VND; avgUnionBalls 17.6->17.5, avgUnionHits 2.435->2.390)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 59d/65t (-0.09%, p=0.5195, 3.69M VND): 6/55 21d/25t -> 19d/24t (+2.81%, 1x 4/6, 1.65M VND; avgUnionHits 1.437->1.431), 6/45 44d/46t -> 40d/41t (-1.73%, 4/6 5->3, 2.04M VND; avgUnionBalls 17.6->17.5, avgUnionHits 2.420->2.400)",
       "status": "REJECTED"
     }
   ]
