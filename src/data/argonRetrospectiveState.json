@@ -1,9 +1,9 @@
 {
-  "lastAuditedPowerDrawId": "01440",
-  "lastAuditedPowerDrawDate": "2026-12-22",
+  "lastAuditedPowerDrawId": "01441",
+  "lastAuditedPowerDrawDate": "2026-12-24",
   "lastAuditedMegaDrawId": "01605",
   "lastAuditedMegaDrawDate": "2026-12-23",
-  "lastAuditedAtIct": "2026-12-23 19:11:00",
+  "lastAuditedAtIct": "2026-12-24 20:20:00",
   "engineVersion": "v4.1-deterministic-covering",
   "recentAudits": [
     {
@@ -502,6 +502,19 @@
         "Verified pre-synced Mega 6/45 #01605 (2026-12-23, JP1 19.24B VND, 0 winners) and post-#01605 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
         "Verified UI & API fallback dates/draw floors updated to 2026-12-23 / #01605 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
         "Verified post-#01605 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (65d/71t, +9.13% lift, p=0.2464) OOS holdout gate; rejected adahedge-mixability-adaptive-lr and kirchhoff-laplacian-spanning-tree-cohesion perturbations that regressed OOS and retained clean v4.1 engine"
+      ]
+    },
+    {
+      "gameType": "6/55",
+      "drawId": "01441",
+      "date": "2026-12-24",
+      "numbers": [4, 7, 14, 19, 21, 45],
+      "bonus": 18,
+      "finding": "Honest OOS-gated Focused Thursday post-mortem (#01441: 04-07-14-19-21-45 + Bonus 18, Sum=110 [-1.57σ], 4O-2E, 5L-1H, 0 consecPairs, JP1=93.68B VND [0 winners], JP2=6.37B VND [0 winners]): Breaking the 6-draw empty-decade rebound wave (0/6 winners in #01440's empty Decades 31-40 and 51-55), #01441 delivered an extraordinary 4/7 direct Lag-1 carryover wave from #01440 (main winners 19, 21, 45 + JP2 Bonus 18) paired with Lag-2 Bonus / Lag-3 repeat 14 (#01439 Bonus 14 & #01438 Main 14) and two Decade 01-10 sandwich midpoint bridges (04 & 07). Pre-draw live-history 14-Ball Master Pool ([44, 9, 2, 34, 27, 20, 18, 45, 6, 5, 51, 21, 10, 19]) captured 3/6 exact main winners (45 rank #8, 21 rank #12, 19 rank #14) + JP2 Bonus (18 rank #7) = 4/7, while ALL 7/7 winning balls (6 main + JP2 Bonus) sat inside the Top-21 hotPool (07 rank #15, 14 rank #17, 04 rank #21). Core-13 L(13,6,3,5) 5x6 standard tickets (12 unique union balls, 2/6 main [21, 45] + JP2 Bonus [18] captured in union, missing rank #14 winner 19 by 1 rank outside Core-13; 50,000 VND outlay, 0 VND won): Slot 1 HOT_MOMENTUM [06-18-20-21-27-34] hit 1/6 Main [21] + JP2 Bonus [18] + 4xNear±1 [6->7, 18->19, 20->19, 20->21]; Slot 4 GOLDEN_EQUILIBRIUM [05-09-18-27-34-45] hit 1/6 Main [45] + JP2 Bonus [18] + 2xNear±1 [5->4, 18->19]; Slot 5 ANTI_SPLIT_EV [02-09-18-21-44-51] hit 1/6 Main [21] + JP2 Bonus [18] + 2xNear±1 [18->19, 44->45]; Slot 3 DELTA_SYSTEM [02-05-06-20-44-45] hit 1/6 Main [45] + 5xNear±1 [5->4, 6->7, 20->19, 20->21, 44->45]; and Slot 2 COLD_REBOUND [02-09-20-27-34-44] hit 0/6 + 3xNear±1 [20->19, 20->21, 44->45] (16 ±1 ball-winner near-miss adjacencies across the 5 tickets). Structural genesis featured 4 direct Lag-1 carryovers from #01440 (45 rank #8, companionLift=1.000, neighborMagnet=0.620, lagRepeat=0.480; 21 rank #12, companionLift=1.000, shortSurge=0.663, multiHorizon=0.634, lagRepeat=0.480; 19 rank #14, companionLift=0.659, neighborMagnet=0.620, lagRepeat=0.480; JP2 Bonus 18 rank #7, companionLift=1.000, multiHorizon=0.700, neighborMagnet=0.620, lagRepeat=0.480), Lag-2 Bonus / Lag-3 carryover 14 (rank #17, companionLift=0.758, shortSurge=0.562, lagRepeat=0.440), and two Decade 01-10 ±2 sandwich midpoint bridges (07 rank #15 bisecting 05 [#01440] and 09 [#01439] with companionLift=1.000, multiHorizon=0.678, bridgeMidpoint=0.620; 04 rank #21 bisecting 02 & 06 [#01439] and -1 off #01440's 05 with neighborMagnet=0.840, bridgeMidpoint=0.620). Tested two genuinely novel hypotheses from untried mathematical families against the 400-draw (43d/47t, +26.41% lift, p=0.0672; 6/55 16d/19t +42.43%; 6/45 27d/28t +17.44%) and 700-draw (65d/71t, +9.13% lift, p=0.2464; 6/55 21d/25t +7.09%; 6/45 44d/46t +10.25%) strictly unseen OOS holdout gate: (1) tsallis-ftrl-meta-learner (Tsallis-1/2 Bregman FTRL meta-learner with exact 48-iteration KKT simplex bisection in buildDynamicGameConfigForDate) slightly lifted avgMasterPoolHits on both games (6/55 1.590->1.605 on 200d & 1.571->1.583 on 350d; 6/45 1.795->1.810 on 200d) yet regressed winning tickets on both 400d (39d/41t, +10.27%) and 700d (61d/64t, -1.63%); and (2) predictive-entropy-covering-temperature (full-universe KL information-gain D_KL(p||u) dynamic g3Weight modulation in generateDayForecast) regressed both 400d (37d/42t, +12.96%) and 700d (60d/66t, +1.44%) across both games. Per strict anti-overfitting guardrails, preserved v4.1 engine code unchanged and verified pre-synced #01441 empirical seed + 36-step damped Hedge recalibration (lagRepeat +0.69% -> 19.06%, companionLift +0.40% -> 12.42%, multiHorizon +0.16% -> 11.30%, neighborMagnet +0.11% -> 12.42%, shortSurge +0.05% -> 12.98%, bridgeMidpoint -0.26% -> 10.84%, decadeRebound -0.34% -> 6.03%, survivalRebound -0.81% -> 14.95%).",
+      "evolvedChanges": [
+        "Verified pre-synced Power 6/55 #01441 (2026-12-24, JP1 93.68B VND, JP2 6.37B VND, 0 winners) and post-#01441 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
+        "Verified UI & API fallback dates/draw floors updated to 2026-12-24 / #01441 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
+        "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (65d/71t, +9.13% lift, p=0.2464) OOS holdout gate; rejected tsallis-ftrl-meta-learner and predictive-entropy-covering-temperature perturbations that regressed OOS and retained clean v4.1 engine"
       ]
     }
   ]

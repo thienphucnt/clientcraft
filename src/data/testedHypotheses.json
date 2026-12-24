@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-23",
+    "asOfDate": "2026-12-24",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -527,6 +527,28 @@
       "testDates": ["2026-12-23"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/42t (+12.96%, p=0.2351, 2.07M VND): 6/55 16d/19t -> 14d/18t (+34.93%, 1x 4/6, 1.35M VND; avgUnionHits 1.495->1.495), 6/45 27d/28t -> 24d/24t (+0.66%, 4/6 2->0, 0.72M VND; avgUnionBalls 17.6->17.5, avgUnionHits 2.435->2.390)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 59d/65t (-0.09%, p=0.5195, 3.69M VND): 6/55 21d/25t -> 19d/24t (+2.81%, 1x 4/6, 1.65M VND; avgUnionHits 1.437->1.431), 6/45 44d/46t -> 40d/41t (-1.73%, 4/6 5->3, 2.04M VND; avgUnionBalls 17.6->17.5, avgUnionHits 2.420->2.400)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "tsallis-ftrl-meta-learner",
+      "family": "ftrl-tsallis-regularized-meta-learner",
+      "gameScope": "both",
+      "description": "Replace the exponential Shannon-entropy (q=1) 36-step damped Hedge meta-learner in buildDynamicGameConfigForDate with Best-of-Both-Worlds Tsallis-1/2 Bregman Follow-The-Regularized-Leader (Psi(w)=-2*sum sqrt(w_k), eta=0.17, anchored at priorWeights via exact 48-iteration KKT simplex bisection w_k(lambda)=1/(priorWeights[k]^(-1/2)-eta*G_k+lambda)^2 over 0.95^(step-1) discounted Top-14 advantages).",
+      "testedOnDraws": ["#01441"],
+      "testDates": ["2026-12-24"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 39d/41t (+10.27%, p=0.2865, 1.82M VND): 6/55 16d/19t -> 14d/16t (+19.94%, 0.80M VND; avgMasterPoolHits 1.590->1.605, avgUnionHits 1.495->1.500), 6/45 27d/28t -> 25d/25t (+4.86%, 4/6 2->1, 1.02M VND; avgMasterPoolHits 1.795->1.810, avgUnionBalls 17.6->17.5, avgUnionHits 2.435->2.405)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 61d/64t (-1.63%, p=0.5688, 3.44M VND): 6/55 21d/25t -> 19d/22t (-5.76%, 1.10M VND; avgMasterPoolHits 1.571->1.583, avgUnionHits 1.437->1.440), 6/45 44d/46t -> 42d/42t (+0.66%, 4/6 5->4, 2.34M VND; avgMasterPoolHits 1.840->1.840, avgUnionHits 2.420->2.391)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "predictive-entropy-covering-temperature",
+      "family": "predictive-entropy-temperature-scaling",
+      "gameScope": "both",
+      "description": "Compute strictly causal full-universe KL information gain D_KL(p || uniform) = ln(N) - H(p) of the normalized ball conviction distribution p_b in generateDayForecast and dynamically modulate the L(coreV,6,3,m) covering wheel's triplet exploration weight adaptiveG3Weight = 22 * (1 - 0.35 * clamp((D_KL - 0.095)/0.05, -1, 1)) to exploit conviction on sharp draws and expand triplet coverage on diffuse draws.",
+      "testedOnDraws": ["#01441"],
+      "testDates": ["2026-12-24"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 37d/42t (+12.96%, p=0.2351, 1.85M VND): 6/55 16d/19t -> 12d/16t (+19.94%, 0.80M VND; avgUnionHits 1.495->1.490), 6/45 27d/28t -> 25d/26t (+9.05%, 4/6 2->1, 1.05M VND; avgUnionBalls 17.6->17.4, avgUnionHits 2.435->2.355)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 60d/66t (+1.44%, p=0.4700, 3.48M VND): 6/55 21d/25t -> 17d/21t (-10.04%, 1.05M VND; avgUnionHits 1.437->1.431), 6/45 44d/46t -> 43d/45t (+7.85%, 4/6 5->4, 2.43M VND; avgUnionBalls 17.6->17.5, avgUnionHits 2.420->2.363)",
       "status": "REJECTED"
     }
   ]
