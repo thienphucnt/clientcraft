@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-24",
+    "asOfDate": "2026-12-25",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -549,6 +549,28 @@
       "testDates": ["2026-12-24"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 37d/42t (+12.96%, p=0.2351, 1.85M VND): 6/55 16d/19t -> 12d/16t (+19.94%, 0.80M VND; avgUnionHits 1.495->1.490), 6/45 27d/28t -> 25d/26t (+9.05%, 4/6 2->1, 1.05M VND; avgUnionBalls 17.6->17.4, avgUnionHits 2.435->2.355)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 60d/66t (+1.44%, p=0.4700, 3.48M VND): 6/55 21d/25t -> 17d/21t (-10.04%, 1.05M VND; avgUnionHits 1.437->1.431), 6/45 44d/46t -> 43d/45t (+7.85%, 4/6 5->4, 2.43M VND; avgUnionBalls 17.6->17.5, avgUnionHits 2.420->2.363)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "haar-wavelet-soft-threshold-trend",
+      "family": "wavelet-haar-multiresolution",
+      "gameScope": "both",
+      "description": "Compute strictly causal 4-scale dyadic Haar wavelet detail coefficients (half-bands 8, 16, 32, 64 over prior 128 draws with weights [0.40, 0.30, 0.20, 0.10]) in buildDynamicGameConfigForDate, apply exact Bernoulli null-variance Donoho-Johnstone soft-thresholding at tau_s = sigma_s = sqrt(2*p0*(1-p0)/half), cross-sectionally standardize across all N balls, and add a bounded adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01606"],
+      "testDates": ["2026-12-25"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 26d/34t (-8.55%, p=0.7211, 1.63M VND): 6/55 16d/19t -> 9d/17t (+27.44%, 0.85M VND; avgMasterPoolHits 1.590->1.620, avgUnionHits 1.495->1.530), 6/45 27d/28t -> 17d/17t (-28.70%, 4/6 2->1, 0.78M VND; avgMasterPoolHits 1.795->1.770, avgUnionBalls 17.6->17.4, avgUnionHits 2.435->2.355)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 57d/67t (+2.98%, p=0.4213, 3.28M VND): 6/55 21d/25t -> 15d/23t (-1.48%, 1.15M VND; avgUnionHits 1.437->1.454), 6/45 44d/46t -> 42d/44t (+5.46%, 4/6 5->3, 2.13M VND; avgMasterPoolHits 1.840->1.843, avgUnionBalls 17.6->17.4, avgUnionHits 2.420->2.351)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "submodular-facility-location-wheel",
+      "family": "submodular-facility-location",
+      "gameScope": "both",
+      "description": "Add exact Nemhauser-Wolsey-Fisher monotone submodular Facility-Location marginal coverage gain (+600 * sum_{u in Top24} w_u * max(0, max_{v in B} sim(u,v) - m_S(u))) using strictly prior 150-draw Laplace-smoothed Jaccard co-occurrence similarity sim(u,v) = c_uv/(f_u+f_v-c_uv+4) (1.0 when u=v) to generateDayForecast's Core covering wheel and Mega 6/45 Slot-5 wide hedge.",
+      "testedOnDraws": ["#01606"],
+      "testDates": ["2026-12-25"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/43t (+15.65%, p=0.1895, 1.90M VND): 6/55 16d/19t -> 13d/17t (+27.44%, 0.85M VND; avgUnionBalls 12.9->13.0, avgUnionHits 1.495->1.510), 6/45 27d/28t -> 25d/26t (+9.05%, 4/6 2->1, 1.05M VND; avgUnionBalls 17.6->18.8, avgUnionHits 2.435->2.585)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 59d/66t (+1.44%, p=0.4700, 3.25M VND): 6/55 21d/25t -> 18d/23t (-1.48%, 1.15M VND; avgUnionBalls 12.9->13.0, avgUnionHits 1.437->1.443), 6/45 44d/46t -> 41d/43t (+3.06%, 4/6 5->3, 2.10M VND; avgUnionBalls 17.6->18.8, avgUnionHits 2.420->2.589)",
       "status": "REJECTED"
     }
   ]
