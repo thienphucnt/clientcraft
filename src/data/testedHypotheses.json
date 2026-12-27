@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-25",
+    "asOfDate": "2026-12-27",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -571,6 +571,50 @@
       "testDates": ["2026-12-25"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/43t (+15.65%, p=0.1895, 1.90M VND): 6/55 16d/19t -> 13d/17t (+27.44%, 0.85M VND; avgUnionBalls 12.9->13.0, avgUnionHits 1.495->1.510), 6/45 27d/28t -> 25d/26t (+9.05%, 4/6 2->1, 1.05M VND; avgUnionBalls 17.6->18.8, avgUnionHits 2.435->2.585)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 59d/66t (+1.44%, p=0.4700, 3.25M VND): 6/55 21d/25t -> 18d/23t (-1.48%, 1.15M VND; avgUnionBalls 12.9->13.0, avgUnionHits 1.437->1.443), 6/45 44d/46t -> 41d/43t (+3.06%, 4/6 5->3, 2.10M VND; avgUnionBalls 17.6->18.8, avgUnionHits 2.420->2.589)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "james-stein-snr-conviction-shrinkage",
+      "family": "empirical-bayes-james-stein-shrinkage",
+      "gameScope": "both",
+      "description": "Apply Empirical-Bayes Positive-Part James-Stein SNR-adaptive shrinkage (B_JS = clamp(1 - (N-3)*0.0045/SS, 0.35, 1.0)) to ball compositeScore deviations around the within-draw cross-sectional mean in buildDynamicGameConfigForDate prior to power-law convictionWeight mapping so flat low-SNR draws yield more weight to triplet covering geometry while sharp high-SNR draws preserve conviction contrast.",
+      "testedOnDraws": ["#01442", "#01607"],
+      "testDates": ["2026-12-26", "2026-12-27"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 42d/46t (+23.72%, p=0.0894, 3.00M VND via 1x 4/6 on 6/55 & 3x 4/6 on 6/45): 6/55 regressed 16d/19t -> 15d/18t (+34.93%, 1x 4/6, 1.35M VND; avgUnionHits 1.480->1.485), 6/45 tied 27d/28t (+17.44%, 4/6 2->3, 1.65M VND; avgUnionBalls 17.6->18.1, avgUnionHits 2.415->2.485)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 64d/70t (+7.59%, p=0.2861, 4.09M VND): 6/55 regressed 21d/25t -> 19d/23t (-1.48%, 1x 4/6, 1.60M VND), while 6/45 improved 44d/46t -> 45d/47t (+12.65%, p=0.2262, 4/6 5->4, 2.49M VND; avgUnionBalls 17.6->18.0, avgUnionHits 2.409->2.480)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "nadaraya-watson-regime-kernel-weights",
+      "family": "nonparametric-kernel-meta-learning",
+      "gameScope": "both",
+      "description": "Augment the 36-step chronological decay (0.95^(step-1)) in buildDynamicGameConfigForDate's Hedge meta-learner with normalized Non-Parametric Nadaraya-Watson Gaussian state-space kernel weights (bandwidth h=2.0, blend 0.35 + 0.65*K/meanK) over a 4D continuous causal macro-state vector [emptyDecadeFracZ, prevSumZ, prevOddDev, prevLag1Hits].",
+      "testedOnDraws": ["#01442", "#01607"],
+      "testDates": ["2026-12-26", "2026-12-27"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/41t (+10.27%, p=0.2865, 2.07M VND): 6/55 16d/19t -> 13d/15t (+12.44%, 0.75M VND; avgMasterPoolHits 1.575->1.590, avgUnionHits 1.480->1.485), 6/45 27d/28t -> 25d/26t (+9.05%, 4/6 2->2, 1.32M VND; avgMasterPoolHits 1.780->1.770)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 61d/65t (-0.09%, p=0.5195, 3.43M VND): 6/55 21d/25t -> 18d/20t (-14.33%, 1.00M VND; avgMasterPoolHits 1.569->1.577), 6/45 44d/46t -> 43d/45t (+7.85%, 4/6 5->4, 2.43M VND; avgUnionHits 2.409->2.411)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "kendall-block-concordance-cohesion",
+      "family": "mesoscale-rank-concordance",
+      "gameScope": "both",
+      "description": "Compute exact non-parametric Kendall's tau-b rank concordance across 15 disjoint mesoscale 10-draw epochs over the strictly prior 150 draws for all pairs in wideWheelPool inside generateDayForecast, and add +0.35*tau_b(i,j) mesoscale regime-synchrony lift alongside micro-scale single-draw pLift in both Core covering wheel and Mega 6/45 Slot-5 wide hedge.",
+      "testedOnDraws": ["#01442", "#01607"],
+      "testDates": ["2026-12-26", "2026-12-27"],
+      "oos400Delta": "Regressed combined 400d prize draws from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 42d/47t (+26.41%, p=0.0672, 2.31M VND): 6/55 regressed 16d/19t -> 14d/18t (+34.93%, 0.90M VND; avgUnionHits 1.480->1.475), while 6/45 improved 27d/28t -> 28d/29t (+21.63%, p=0.1689, 4/6 2->2, 1.41M VND)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 63d/70t (+7.59%, p=0.2861, 3.39M VND): 6/55 regressed 21d/25t -> 20d/24t (+2.81%, 1.20M VND; avgUnionHits 1.434->1.429), 6/45 regressed 44d/46t -> 43d/46t (+10.25%, 4/6 5->3, 2.19M VND; avgUnionHits 2.409->2.391)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "maxent-iprojection-conviction-tilting",
+      "family": "maxent-exponential-tilting",
+      "gameScope": "both",
+      "description": "Apply Jaynes Maximum Entropy / Csiszar I-Projection exponential tilting q_b proportional to rawWeight_b * exp(lambda*z_b) solved via 12-iteration Newton-Raphson in buildDynamicGameConfigForDate to pull the conviction distribution's spatial center-of-mass 45% toward the uniform midpoint (N+1)/2 with minimal KL distortion while preserving total conviction mass.",
+      "testedOnDraws": ["#01442", "#01607"],
+      "testDates": ["2026-12-26", "2026-12-27"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 36d/39t (+4.90%, p=0.4042, 2.26M VND): 6/55 16d/19t -> 12d/14t (+4.95%, 0.70M VND; avgMasterPoolHits 1.575->1.585, avgUnionHits 1.480->1.490), 6/45 27d/28t -> 24d/25t (+4.86%, 4/6 2->3, 1.56M VND; avgMasterPoolHits 1.780->1.805, avgUnionHits 2.415->2.375)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 58d/62t (-4.70%, p=0.6644, 3.61M VND): 6/55 21d/25t -> 18d/20t (-14.33%, 1.00M VND; avgMasterPoolHits 1.569->1.563), 6/45 44d/46t -> 40d/42t (+0.66%, 4/6 5->5, 2.61M VND; avgMasterPoolHits 1.834->1.854, avgUnionHits 2.409->2.411)",
       "status": "REJECTED"
     }
   ]

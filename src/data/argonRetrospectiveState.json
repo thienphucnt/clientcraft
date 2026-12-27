@@ -1,9 +1,9 @@
 {
-  "lastAuditedPowerDrawId": "01441",
-  "lastAuditedPowerDrawDate": "2026-12-24",
-  "lastAuditedMegaDrawId": "01606",
-  "lastAuditedMegaDrawDate": "2026-12-25",
-  "lastAuditedAtIct": "2026-12-25 19:15:00",
+  "lastAuditedPowerDrawId": "01442",
+  "lastAuditedPowerDrawDate": "2026-12-26",
+  "lastAuditedMegaDrawId": "01607",
+  "lastAuditedMegaDrawDate": "2026-12-27",
+  "lastAuditedAtIct": "2026-12-27 20:22:00",
   "engineVersion": "v4.1-deterministic-covering",
   "recentAudits": [
     {
@@ -527,6 +527,30 @@
         "Verified pre-synced Mega 6/45 #01606 (2026-12-25, JP1 21.25B VND, 0 winners) and post-#01606 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
         "Verified UI & API fallback dates/draw floors updated to 2026-12-25 / #01606 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
         "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (65d/71t, +9.13% lift, p=0.2464) OOS holdout gate; rejected haar-wavelet-soft-threshold-trend and submodular-facility-location-wheel perturbations that regressed OOS and retained clean v4.1 engine"
+      ]
+    },
+    {
+      "gameType": "6/55",
+      "drawId": "01442",
+      "date": "2026-12-26",
+      "numbers": [7, 20, 21, 44, 45, 51],
+      "bonus": 46,
+      "finding": "Honest OOS-gated Saturday post-mortem (#01442: 07-20-21-44-45-51 + Bonus 46, Sum=188 [+0.54σ], 4O-2E, 3L-3H, 2 consecPairs [20-21, 44-45], JP1=102.00B VND [0 winners], JP2=7.30B VND [0 winners]): Riding an extraordinary 3-draw Lag-1/Lag-2 carryover super-cluster (21 & 45 repeating 3 consecutive draws across #01440->#01441->#01442; 07 Lag-1 from #01441; 44 Lag-2 from #01440) coupled with exact sandwich midpoint bridge 20 bisecting 19 & 21, the pre-draw live-history 14-Ball Master Pool ([18, 44, 19, 5, 45, 21, 34, 14, 20, 7, 4, 6, 3, 39]) captured 5/6 exact main winners ALL INSIDE THE TOP-10 (44 rank #2, 45 rank #5, 21 rank #6, 20 rank #9, 07 rank #10), while only 51 (empty-decade 51-55 Lag-3 repeat from #01439, skip=2) sat outside Top-24 and JP2 Bonus 46 sat at Cold-12 #11 (skip=13, +1 off 45). Across the 5x6 standard Core-13 L(13,6,3,5) tickets (13 unique union balls, 50,000 VND outlay), the covering wheel converted the 5/6 Top-10 capture into THREE 3/6 Third Prizes = 150,000 VND won (3.0x daily ROI, +100,000 VND net profit): Slot 3 DELTA_SYSTEM [03-07-18-21-34-45] won 3/6 Third Prize [07, 21, 45] (50,000 VND); Slot 4 GOLDEN_EQUILIBRIUM [06-14-18-20-21-44] won 3/6 Third Prize [20, 21, 44] + 1xNear±1 [06->07] (50,000 VND); Slot 5 ANTI_SPLIT_EV [04-19-20-34-44-45] won 3/6 Third Prize [20, 44, 45] + 1xNear±1 [19->20] (50,000 VND); Slot 2 COLD_REBOUND [05-07-14-18-34-44] hit 2/6 [07, 44]; and Slot 1 HOT_MOMENTUM [05-06-14-19-34-45] hit 1/6 [45] + 2xNear±1 [06->07, 19->20] (4 total ±1 near-misses). Structural genesis featured 4 Lag-1/Lag-2 carryovers (44 rank #2 Lag-2 at lagRepeat=0.720, companionLift=1.000, neighborMagnet=1.000, shortSurge=0.834; 45 rank #5 & 21 rank #6 3-draw Lag-1+Lag-2 streaks at lagRepeat=1.000, companionLift=1.000, shortSurge=0.820/0.954; 07 rank #10 Lag-1 at companionLift=1.000, multiHorizon=0.738), exact ±1/±2 sandwich bridge 20 (rank #9, bridgeMidpoint=0.980, neighborMagnet=1.000), empty-decade 51-55 rebound 51 (decadeRebound=0.672, skip=2), and Cold-12 #11 JP2 Bonus 46 (skip=13, neighborMagnet=1.000). Verified pre-synced #01442 empirical seed + 36-step damped Hedge recalibration (lagRepeat +0.43% -> 19.49%, shortSurge +0.26% -> 13.24%, companionLift +0.21% -> 12.63%, multiHorizon +0.17% -> 11.47%, neighborMagnet -0.14% -> 12.28%, decadeRebound -0.22% -> 5.81%, bridgeMidpoint -0.28% -> 10.56%, survivalRebound -0.44% -> 14.51%).",
+      "evolvedChanges": [
+        "Verified pre-synced Power 6/55 #01442 (2026-12-26, JP1 102.00B VND, JP2 7.30B VND, 0 winners) and post-#01442 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
+        "Logged 5/6 Top-10 Master Pool capture & 3x 3/6 Third Prizes (150,000 VND won on 50,000 VND outlay; 3.0x ROI) on Slots 3, 4, and 5 of v4.1 L(13,6,3,5) covering wheel"
+      ]
+    },
+    {
+      "gameType": "6/45",
+      "drawId": "01607",
+      "date": "2026-12-27",
+      "numbers": [12, 17, 29, 31, 41, 42],
+      "finding": "Honest OOS-gated WeeklyDeep Sunday post-mortem (#01607: 12-17-29-31-41-42, Sum=172 [+1.14σ], 4O-2E, 2L-4H, 1 consecPair [41-42], JP1=23.45B VND [1 JP1 winner -> reset currentJackpot1Vnd to 12.00B VND seed]): Continuing Mega 6/45's empty-decade streak (3/3 draws this week placing exactly 2/6 winners into the prior draw's sole empty decade), #01607 packed consecutive pair 41-42 directly into #01606's empty Decade 41-45 alongside two Cold-12 peak Lo-Gan rebounds (12 at Cold-12 #1 [skip=15, survivalRebound=0.985] & 31 at Cold-12 #9 [skip=11, survivalRebound=0.895]), Lag-1 carryover 17, and rested W20 surge ball 29. Pre-draw live-history 14-Ball Master Pool ([23, 36, 39, 22, 41, 13, 38, 33, 14, 1, 15, 40, 16, 27]) captured 1/6 exact main winner (41 at rank #5), while 31 (rank #22, Cold-12 #9) and 29 (rank #24) sat inside Top-24 just outside Top-21, and Cold-12 #1 winner 12 missed Top-24 due to zero short-term momentum/neighbor signals. Across the 5x6 standard tickets (16 unique union balls, 1/6 unique winner [41], 50,000 VND outlay, 0 VND won): Slot 4 GOLDEN_EQUILIBRIUM [13-14-16-23-39-41] hit 1/6 [41] + 2xNear±1 [13->12, 16->17]; Slot 3 DELTA_SYSTEM [01-15-23-38-40-41] hit 1/6 [41] + 1xNear±1 [40->41]; Slot 1 HOT_MOMENTUM [14-15-22-36-39-40] hit 0/6 + 1xNear±1 [40->41]; Slot 2 COLD_REBOUND [13-22-23-33-36-38] hit 0/6 + 1xNear±1 [13->12]; and Slot 5 ANTI_SPLIT_EV [01-18-20-23-27-33] hit 0/6 + 1xNear±1 [18->17] (6 total ±1 near-misses). WeeklyDeep 6-draw Tue-Sun cycle synthesis (#01440–#01607, 300,000 VND outlay, 150,000 VND won [50.0% weekly return via 3x 3/6 Third Prizes on #01442]): (a) Power 6/55 exhibited an exceptional 3-draw Lag-1/2 momentum cluster (21 & 45 repeating 3 straight draws), lifting Master Pool hits sequentially from 2/6+Bonus (#01440) -> 3/6+Bonus (#01441, 7/7 in Top-21) -> 5/6 in Top-10 (#01442, 3x 3/6 wins); (b) every Mega 6/45 draw (#01605, #01606, #01607) placed exactly 2/6 winners into the prior draw's sole empty decade plus 1-2 Cold-12 peak-hazard rebounds (01, 24/17, 12/31); and (c) the 6-draw cycle produced 43 total ±1 near-misses (7.17/draw). Tested four genuinely novel hypotheses from untried mathematical families against the 400-draw (43d/47t, +26.41% lift, p=0.0672; 6/55 16d/19t +42.43%; 6/45 27d/28t +17.44%) and 700-draw (65d/71t, +9.13% lift, p=0.2464; 6/55 21d/25t +7.09%; 6/45 44d/46t +10.25%) strictly unseen OOS holdout gate: (1) james-stein-snr-conviction-shrinkage (Empirical-Bayes positive-part James-Stein SNR-adaptive shrinkage of compositeScore in buildDynamicGameConfigForDate) lifted estimated prize returns (2.33M->3.00M / 3.98M->4.09M VND) and 6/45 350d tickets (46->47) yet regressed 6/55 and combined OOS to 42d/46t (+23.72%) on 400d and 64d/70t (+7.59%) on 700d; (2) nadaraya-watson-regime-kernel-weights (4D continuous macro-state Gaussian Nadaraya-Watson kernel weighting of the 36-step Hedge meta-learner) regressed both 400d (38d/41t, +10.27%) and 700d (61d/65t, -0.09%) across both games; (3) kendall-block-concordance-cohesion (15x10-draw mesoscale Kendall's tau-b rank concordance augmenting single-draw pLift in generateDayForecast) improved 6/45 200d to 28d/29t (+21.63%) and tied combined 400d tickets (42d/47t) yet regressed 6/55 on both windows and combined 700d to 63d/70t (+7.59%, 3.39M VND); and (4) maxent-iprojection-conviction-tilting (Jaynes MaxEnt / Csiszar I-Projection Newton-Raphson exponential tilting of conviction spatial center-of-mass) regressed both 400d (36d/39t, +4.90%) and 700d (58d/62t, -4.70%). Per strict anti-overfitting guardrails, preserved v4.1 engine code unchanged and verified pre-synced #01607 empirical seed + 36-step damped Hedge recalibration (survivalRebound +0.42% -> 20.23%, lagRepeat +0.16% -> 13.69%, shortSurge +0.06% -> 13.76%, decadeRebound +0.03% -> 5.07%, bridgeMidpoint -0.06% -> 9.16%, multiHorizon -0.15% -> 11.89%, companionLift -0.16% -> 14.92%, neighborMagnet -0.31% -> 11.27%).",
+      "evolvedChanges": [
+        "Verified pre-synced Mega 6/45 #01607 (2026-12-27, JP1 23.45B VND [1 winner -> reset to 12.00B VND seed]) and post-#01607 buildDynamicGameConfigForDate calibration in src/data/empiricalSeed2026.ts",
+        "Verified UI & API fallback dates/draw floors updated to 2026-12-27 / #01607 across page.tsx, ExecutiveHeader.tsx, RollingForecastMatrix.tsx, RetrospectivePostMortem.tsx, and sync-vietlott/route.ts",
+        "Verified 400-draw (43d/47t, +26.41% lift, p=0.0672) and 700-draw (65d/71t, +9.13% lift, p=0.2464) OOS holdout gate across WeeklyDeep 4-hypothesis sweep; rejected james-stein-snr-conviction-shrinkage, nadaraya-watson-regime-kernel-weights, kendall-block-concordance-cohesion, and maxent-iprojection-conviction-tilting and retained clean v4.1 engine"
       ]
     }
   ]
