@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-27",
+    "asOfDate": "2026-12-29",
     "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -615,6 +615,28 @@
       "testDates": ["2026-12-26", "2026-12-27"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 36d/39t (+4.90%, p=0.4042, 2.26M VND): 6/55 16d/19t -> 12d/14t (+4.95%, 0.70M VND; avgMasterPoolHits 1.575->1.585, avgUnionHits 1.480->1.490), 6/45 27d/28t -> 24d/25t (+4.86%, 4/6 2->3, 1.56M VND; avgMasterPoolHits 1.780->1.805, avgUnionHits 2.415->2.375)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 58d/62t (-4.70%, p=0.6644, 3.61M VND): 6/55 21d/25t -> 18d/20t (-14.33%, 1.00M VND; avgMasterPoolHits 1.569->1.563), 6/45 44d/46t -> 40d/42t (+0.66%, 4/6 5->5, 2.61M VND; avgMasterPoolHits 1.834->1.854, avgUnionHits 2.409->2.411)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "bernoulli-hmm-two-state-filter",
+      "family": "hidden-markov-regime-filter",
+      "gameScope": "both",
+      "description": "Run a strictly causal 2-state Bernoulli Hidden Markov Model (Hamilton 1989) forward filter (Dormant pCold=0.72*p0, Active pHot=1.40*p0, persistence a00=0.94, a11=0.88) chronologically over the prior 150 draws per ball in buildDynamicGameConfigForDate, cross-sectionally standardize the one-step-ahead Active-regime posterior pi_{T+1|T}(b), and add a bounded adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01443"],
+      "testDates": ["2026-12-29"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 32d/36t (-3.17%, p=0.5987, 1.69M VND): 6/55 16d/19t -> 14d/17t (+27.44%, 0.85M VND; avgMasterPoolHits 1.575->1.610, avgUnionHits 1.480->1.505), 6/45 27d/28t -> 18d/19t (-20.31%, 4/6 2->1, 0.84M VND; avgMasterPoolHits 1.780->1.765, avgUnionBalls 17.6->17.4, avgUnionHits 2.415->2.310)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 50d/56t (-13.93%, p=0.8839, 2.39M VND): 6/55 21d/25t -> 19d/22t (-5.76%, 1.10M VND; avgMasterPoolHits 1.569->1.580, avgUnionHits 1.434->1.451), 6/45 44d/46t -> 31d/34t (-18.51%, 4/6 5->1, 1.29M VND; avgMasterPoolHits 1.834->1.843, avgUnionBalls 17.6->17.4, avgUnionHits 2.409->2.323)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "markowitz-regime-covariance-portfolio",
+      "family": "markowitz-mean-variance-portfolio",
+      "gameScope": "both",
+      "description": "Add Markowitz Mean-Variance empirical multi-match regime diversification (-180 * corr(r(B), R_port)) over the strictly prior 150-draw nonlinear ticket payoff trajectories r_t(B) = max(0, |B cap d_t| - 1) inside generateDayForecast's Core covering wheel (slots s>=1) and Mega 6/45 Slot-5 wide hedge to decorrelate draw-by-draw multi-ball return streams across latent macro regimes.",
+      "testedOnDraws": ["#01443"],
+      "testDates": ["2026-12-29"],
+      "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/41t (+10.27%, p=0.2865, 1.94M VND): 6/55 regressed 16d/19t -> 11d/13t (-2.55%, 1x 4/6, 1.10M VND; avgUnionHits 1.480->1.490), while 6/45 tied 27d/28t (+17.44%, 4/6 2->0, 0.84M VND; avgUnionBalls 17.6->18.3, avgUnionHits 2.415->2.505)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 59d/66t (+1.44%, p=0.4700, 3.62M VND): 6/55 regressed 21d/25t -> 16d/19t (-18.61%, 1x 4/6, 1.40M VND; avgUnionHits 1.437->1.443), while 6/45 lifted tickets 44d/46t -> 43d/47t (+12.65%, p=0.2262, 4/6 5->3, 2.22M VND; avgUnionBalls 17.6->18.3, avgUnionHits 2.409->2.494)",
       "status": "REJECTED"
     }
   ]
