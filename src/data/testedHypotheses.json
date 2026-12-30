@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-29",
-    "holdout400": "43d/47t (+26.41% lift, p=0.0672; 6/55 16d/19t +42.43%, 6/45 27d/28t +17.44%)",
+    "asOfDate": "2026-12-30",
+    "holdout400": "42d/46t (+23.72% lift, p=0.0894; 6/55 16d/19t +42.43%, 6/45 26d/27t +13.25%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
   "rules": [
@@ -637,6 +637,28 @@
       "testDates": ["2026-12-29"],
       "oos400Delta": "Regressed combined 400d from 43d/47t (+26.41%, p=0.0672, 2.33M VND) to 38d/41t (+10.27%, p=0.2865, 1.94M VND): 6/55 regressed 16d/19t -> 11d/13t (-2.55%, 1x 4/6, 1.10M VND; avgUnionHits 1.480->1.490), while 6/45 tied 27d/28t (+17.44%, 4/6 2->0, 0.84M VND; avgUnionBalls 17.6->18.3, avgUnionHits 2.415->2.505)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 59d/66t (+1.44%, p=0.4700, 3.62M VND): 6/55 regressed 21d/25t -> 16d/19t (-18.61%, 1x 4/6, 1.40M VND; avgUnionHits 1.437->1.443), while 6/45 lifted tickets 44d/46t -> 43d/47t (+12.65%, p=0.2262, 4/6 5->3, 2.22M VND; avgUnionBalls 17.6->18.3, avgUnionHits 2.409->2.494)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "context-tree-weighting-sequential",
+      "family": "universal-context-tree-weighting",
+      "gameScope": "both",
+      "description": "Compute strictly causal depth-4 Willems-Shtarkov-Tjalkens (1995) Context-Tree Weighting (CTW) Bayesian universal sequential binary predictors with game-centered Dirichlet(p0, 1-p0) node evidence over each ball's prior 150-draw arrival sequence in buildDynamicGameConfigForDate, extract pure pattern context log-odds lift ln(odds(P_CTW)/odds(P_root)) orthogonal to marginal rate, cross-sectionally standardize across all N balls, and add a bounded adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01608"],
+      "testDates": ["2026-12-30"],
+      "oos400Delta": "Regressed combined 400d from 42d/46t (+23.72%, p=0.0894, 2.30M VND) to 35d/39t (+4.90%, p=0.4042, 1.70M VND): 6/55 16d/19t -> 11d/13t (-2.55%, 0.65M VND; avgMasterPoolHits 1.575->1.600, avgUnionHits 1.480->1.490), 6/45 26d/27t -> 24d/26t (+9.05%, 4/6 2->1, 1.05M VND; avgMasterPoolHits 1.780->1.815, avgUnionBalls 17.6->17.5, avgUnionHits 2.415->2.355)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 59d/66t (+1.44%, p=0.4700, 13.16M VND via 1x 5/6 First Prize on 6/45): 6/55 21d/25t -> 17d/20t (-14.33%, 1.00M VND; avgMasterPoolHits 1.571->1.580, avgUnionHits 1.437->1.449), 6/45 44d/46t -> 42d/46t (+10.25%, 4/6 5->3, 5/6 0->1, 12.16M VND; avgMasterPoolHits 1.840->1.846, avgUnionHits 2.411->2.351)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "lagrangian-dual-covering-reweight",
+      "family": "primal-dual-lagrangian-covering",
+      "gameScope": "both",
+      "description": "Replace 1-pass myopic greedy L(coreV,6,3,m) covering wheel construction in generateDayForecast with a 3-round Primal-Dual Lagrangian Iterative Reweighted Covering solver that updates triplet shadow prices (*1.35 uncovered, *0.88 covered, clamped to [0.55, 2.2]) between rounds and retains the feasible coreSlots-block portfolio maximizing the exact unweighted global portfolio objective.",
+      "testedOnDraws": ["#01608"],
+      "testDates": ["2026-12-30"],
+      "oos400Delta": "Regressed combined 400d from 42d/46t (+23.72%, p=0.0894, 2.30M VND) to 40d/44t (+18.34%, p=0.1502, 2.18M VND): 6/55 regressed 16d/19t -> 13d/16t (+19.94%, 0.80M VND), while 6/45 improved 26d/27t -> 27d/28t (+17.44%, p=0.2223, 2x 4/6, 1.38M VND)",
+      "oos700Delta": "Tied combined 700d count at 65d/71t (+9.13%, p=0.2464) with lower payout (3.98M -> 3.38M VND): 6/55 regressed 21d/25t -> 18d/22t (-5.76%, 1.10M VND), while 6/45 improved 44d/46t -> 47d/49t (+17.44%, p=0.1474, 4/6 5->3, 2.28M VND); failed dual-game non-regression gate",
       "status": "REJECTED"
     }
   ]
