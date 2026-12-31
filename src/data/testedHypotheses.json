@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-30",
+    "asOfDate": "2026-12-31",
     "holdout400": "42d/46t (+23.72% lift, p=0.0894; 6/55 16d/19t +42.43%, 6/45 26d/27t +13.25%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -659,6 +659,28 @@
       "testDates": ["2026-12-30"],
       "oos400Delta": "Regressed combined 400d from 42d/46t (+23.72%, p=0.0894, 2.30M VND) to 40d/44t (+18.34%, p=0.1502, 2.18M VND): 6/55 regressed 16d/19t -> 13d/16t (+19.94%, 0.80M VND), while 6/45 improved 26d/27t -> 27d/28t (+17.44%, p=0.2223, 2x 4/6, 1.38M VND)",
       "oos700Delta": "Tied combined 700d count at 65d/71t (+9.13%, p=0.2464) with lower payout (3.98M -> 3.38M VND): 6/55 regressed 21d/25t -> 18d/22t (-5.76%, 1.10M VND), while 6/45 improved 44d/46t -> 47d/49t (+17.44%, p=0.1474, 4/6 5->3, 2.28M VND); failed dual-game non-regression gate",
+      "status": "REJECTED"
+    },
+    {
+      "id": "ising-meanfield-boltzmann-coupling",
+      "family": "statistical-physics-ising-meanfield",
+      "gameScope": "both",
+      "description": "Compute a strictly causal row-centered, shrinkage-regularized empirical binary spin-coupling matrix J_ij over the prior 150 draws in buildDynamicGameConfigForDate, run 4 damped Mean-Field Ising fixed-point iterations (beta=1.8) seeded from the v4.1 8-signal local field h_i to propagate both attractive co-occurrence and repulsive mutual-exclusion interactions across all N balls, cross-sectionally standardize the net collective shift m_i^(4) - m_i^(0), and add a bounded adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01444"],
+      "testDates": ["2026-12-31"],
+      "oos400Delta": "Regressed combined 400d from 42d/46t (+23.72%, p=0.0894, 2.30M VND) to 34d/37t (-0.48%, p=0.5336, 1.60M VND): 6/55 regressed 16d/19t -> 9d/11t (-17.54%, 0.55M VND; despite avgMasterPoolHits 1.580->1.650, avgUnionHits 1.485->1.490), 6/45 regressed 26d/27t -> 25d/26t (+9.05%, 4/6 2->1, 1.05M VND; avgMasterPoolHits 1.780->1.790, avgUnionHits 2.415->2.425)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 56d/59t (-9.31%, p=0.7900, 2.90M VND): 6/55 regressed 21d/25t -> 14d/16t (-31.46%, 0.80M VND; despite avgMasterPoolHits 1.577->1.634, avgUnionHits 1.443->1.466), 6/45 regressed 44d/46t -> 42d/43t (+3.06%, 4/6 5->3, 2.10M VND)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "spectral-fiedler-community-hedging",
+      "family": "spectral-community-portfolio-hedging",
+      "gameScope": "both",
+      "description": "Compute the exact Fiedler eigenvector v_2 of the normalized graph Laplacian L_sym = I - D^(-1/2) A D^(-1/2) over the strictly prior 150-draw Laplace-smoothed co-occurrence graph restricted to coreWheelPool in generateDayForecast, and add a bounded spectral community-coherence and cross-slot sign-hedging term (+55*|q(B)| - 35*max(0, q(B)*Q_port), where q(B)=sum_{i in B} v_{2,i}) to the Core covering wheel objective.",
+      "testedOnDraws": ["#01444"],
+      "testDates": ["2026-12-31"],
+      "oos400Delta": "Regressed combined 400d from 42d/46t (+23.72%, p=0.0894, 2.30M VND) to 35d/38t (+2.21%, p=0.4682, 2.18M VND): 6/55 regressed 16d/19t -> 13d/16t (+19.94%, 1x 4/6, 1.25M VND; avgUnionHits 1.485->1.490), 6/45 regressed 26d/27t -> 22d/22t (-7.73%, 4/6 2->1, 0.93M VND; avgUnionBalls 17.6->17.7, avgUnionHits 2.415->2.380)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 54d/59t (-9.31%, p=0.7900, 3.18M VND): 6/55 regressed 21d/25t -> 17d/21t (-10.04%, 1x 4/6, 1.50M VND), 6/45 regressed 44d/46t -> 37d/38t (-8.92%, 4/6 5->2, 1.68M VND; avgUnionBalls 17.6->17.7, avgUnionHits 2.411->2.400)",
       "status": "REJECTED"
     }
   ]
