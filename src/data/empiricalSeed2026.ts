@@ -91,9 +91,9 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
     gameType: "6/55",
     name: "Power 6/55",
     vietnameseName: "Vietlott Power 6/55",
-    latestDrawId: "01444",
-    latestDrawDate: "2026-12-31",
-    nextDrawId: "01445",
+    latestDrawId: "01445",
+    latestDrawDate: "2027-01-02",
+    nextDrawId: "01446",
     maxNum: 55,
     midPoint: 27,
     totalCombinations: 28989675,
@@ -101,9 +101,9 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
     minJackpot1Vnd: 30_000_000_000,
     minJackpot2Vnd: 3_000_000_000,
     spilloverThresholdVnd: 300_000_000_000,
-    currentJackpot1Vnd: 123_377_362_050,
+    currentJackpot1Vnd: 30_000_000_000,
     currentJackpot2Vnd: 3_000_000_000,
-    seedMultiplier: 4.11,
+    seedMultiplier: 1.00,
     meanSum: 168.0,
     stdDevSum: 37.04,
     minPossibleSum: 21,
@@ -119,41 +119,41 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
     cutoffTimeICT: "17:30",
     broadcastWindowICT: "18:00–18:30",
     hotPool: [
-      44, 14, 45, 24, 49, 25, 17, 50, 13, 9, 21, 7, 46, 33, 23, 39, 51, 34, 8, 18, 20, 38, 11, 54,
+      13, 9, 14, 54, 23, 12, 51, 53, 39, 44, 11, 45, 38, 21, 10, 52, 7, 32, 34, 24, 55, 50, 37, 49,
     ],
     hotWeights: [
-      178, 167, 159, 141, 141, 140, 140, 138, 125, 125, 123, 119, 119, 118, 118, 117, 113, 102, 95, 95, 92, 91, 90, 89,
+      181, 180, 170, 167, 150, 150, 145, 140, 133, 128, 122, 116, 115, 114, 109, 107, 106, 104, 102, 93, 91, 85, 84, 82,
     ],
-    coldOverduePool: [33, 35, 1, 47, 26, 31, 29, 36, 22, 24, 38, 13],
-    masterCorePool: [44, 14, 45, 24, 49, 25, 17, 50, 13, 9, 21, 7, 46, 33],
+    coldOverduePool: [47, 29, 26, 33, 1, 24, 22, 36, 31, 38, 28, 52],
+    masterCorePool: [13, 9, 14, 54, 23, 12, 51, 53, 39, 44, 11, 45, 38, 21],
     learnedWeights: {
-      shortSurge: 0.1343,
-      lagRepeat: 0.1993,
-      companionLift: 0.1278,
-      multiHorizon: 0.1139,
-      survivalRebound: 0.1452,
-      neighborMagnet: 0.1206,
-      bridgeMidpoint: 0.1013,
-      decadeRebound: 0.0576,
+      shortSurge: 0.1347,
+      lagRepeat: 0.2003,
+      companionLift: 0.1252,
+      multiHorizon: 0.112,
+      survivalRebound: 0.1464,
+      neighborMagnet: 0.1247,
+      bridgeMidpoint: 0.0997,
+      decadeRebound: 0.057,
     },
     recentDrawsTop2: [
+      [10, 13, 14, 35, 53, 54], // #01445 (2027-01-02)
       [9, 12, 23, 32, 51, 54], // #01444 (2026-12-31)
-      [14, 17, 25, 44, 46, 49], // #01443 (2026-12-29)
     ],
   },
   "6/45": {
     gameType: "6/45",
     name: "Mega 6/45",
     vietnameseName: "Vietlott Mega 6/45",
-    latestDrawId: "01608",
-    latestDrawDate: "2026-12-30",
-    nextDrawId: "01609",
+    latestDrawId: "01609",
+    latestDrawDate: "2027-01-01",
+    nextDrawId: "01610",
     maxNum: 45,
     midPoint: 22,
     totalCombinations: 8145060,
     minJackpot1Vnd: 12_000_000_000,
-    currentJackpot1Vnd: 13_507_922_500,
-    seedMultiplier: 1.13,
+    currentJackpot1Vnd: 15_326_313_500,
+    seedMultiplier: 1.28,
     meanSum: 138.0,
     stdDevSum: 29.95,
     minPossibleSum: 21,
@@ -169,34 +169,51 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
     cutoffTimeICT: "17:30",
     broadcastWindowICT: "18:00–18:30",
     hotPool: [
-      29, 31, 41, 40, 13, 33, 14, 30, 39, 32, 17, 27, 42, 36, 15, 12, 28, 6, 4, 45, 43, 18, 22, 2,
+      33, 29, 31, 39, 14, 15, 4, 30, 32, 13, 27, 36, 41, 16, 18, 1, 40, 2, 3, 8, 35, 45, 38, 23,
     ],
     hotWeights: [
-      167, 164, 160, 153, 152, 140, 138, 136, 133, 131, 120, 117, 113, 108, 106, 106, 103, 103, 97, 96, 95, 94, 90, 88,
+      197, 176, 168, 166, 164, 155, 124, 118, 113, 113, 113, 112, 111, 110, 107, 104, 102, 101, 100, 95, 93, 93, 88, 87,
     ],
-    coldOverduePool: [45, 18, 28, 4, 6, 35, 32, 40, 19, 11, 21, 26],
-    masterCorePool: [29, 31, 41, 40, 13, 33, 14, 30, 39, 32, 17, 27, 42, 36],
+    coldOverduePool: [45, 35, 28, 18, 26, 4, 32, 40, 6, 11, 21, 30],
+    masterCorePool: [33, 29, 31, 39, 14, 15, 4, 30, 32, 13, 27, 36, 41, 16],
     learnedWeights: {
-      shortSurge: 0.1391,
-      lagRepeat: 0.1401,
-      companionLift: 0.1533,
-      multiHorizon: 0.1204,
-      survivalRebound: 0.2005,
-      neighborMagnet: 0.1063,
-      bridgeMidpoint: 0.09,
-      decadeRebound: 0.0503,
+      shortSurge: 0.1375,
+      lagRepeat: 0.1424,
+      companionLift: 0.1487,
+      multiHorizon: 0.117,
+      survivalRebound: 0.1995,
+      neighborMagnet: 0.1089,
+      bridgeMidpoint: 0.094,
+      decadeRebound: 0.052,
     },
     recentDrawsTop2: [
+      [1, 3, 8, 16, 19, 34], // #01609 (2027-01-01)
       [5, 14, 29, 31, 33, 39], // #01608 (2026-12-30)
-      [12, 17, 29, 31, 41, 42], // #01607 (2026-12-27)
     ],
   },
 };
 
 /**
- * Tier 2 Built-In Empirical Seed Database (Updated through Dec 31, 2026; automatically superseded by Tier 1 Live Sync)
+ * Tier 2 Built-In Empirical Seed Database (Updated through Jan 2, 2027; automatically superseded by Tier 1 Live Sync)
  */
 export const POWER_655_SEED_DRAWS: HistoricalDraw[] = [
+  {
+    id: "01445",
+    date: "2027-01-02",
+    weekday: "Saturday",
+    gameType: "6/55",
+    numbers: [10, 13, 14, 35, 53, 54],
+    bonus: 38,
+    sum: 179,
+    oddEven: "3O-3E",
+    lowHigh: "3L-3H",
+    consecPairs: 2,
+    consecDetail: "13-14, 53-54",
+    jackpot1Vnd: 131_660_891_400,
+    jackpot2Vnd: 3_920_392_150,
+    jp1Winners: 1,
+    jp2Winners: 1,
+  },
   {
     id: "01444",
     date: "2026-12-31",
@@ -973,6 +990,19 @@ export const POWER_655_SEED_DRAWS: HistoricalDraw[] = [
 ];
 
 export const MEGA_645_SEED_DRAWS: HistoricalDraw[] = [
+  {
+    id: "01609",
+    date: "2027-01-01",
+    weekday: "Friday",
+    gameType: "6/45",
+    numbers: [1, 3, 8, 16, 19, 34],
+    sum: 81,
+    oddEven: "3O-3E",
+    lowHigh: "5L-1H",
+    consecPairs: 0,
+    jackpot1Vnd: 15_326_313_500,
+    jp1Winners: 0,
+  },
   {
     id: "01608",
     date: "2026-12-30",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "v4.1-deterministic-covering",
   "baselineOos": {
-    "asOfDate": "2026-12-31",
+    "asOfDate": "2027-01-02",
     "holdout400": "42d/46t (+23.72% lift, p=0.0894; 6/55 16d/19t +42.43%, 6/45 26d/27t +13.25%)",
     "holdout700": "65d/71t (+9.13% lift, p=0.2464; 6/55 21d/25t +7.09%, 6/45 44d/46t +10.25%)"
   },
@@ -681,6 +681,28 @@
       "testDates": ["2026-12-31"],
       "oos400Delta": "Regressed combined 400d from 42d/46t (+23.72%, p=0.0894, 2.30M VND) to 35d/38t (+2.21%, p=0.4682, 2.18M VND): 6/55 regressed 16d/19t -> 13d/16t (+19.94%, 1x 4/6, 1.25M VND; avgUnionHits 1.485->1.490), 6/45 regressed 26d/27t -> 22d/22t (-7.73%, 4/6 2->1, 0.93M VND; avgUnionBalls 17.6->17.7, avgUnionHits 2.415->2.380)",
       "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 54d/59t (-9.31%, p=0.7900, 3.18M VND): 6/55 regressed 21d/25t -> 17d/21t (-10.04%, 1x 4/6, 1.50M VND), 6/45 regressed 44d/46t -> 37d/38t (-8.92%, 4/6 5->2, 1.68M VND; avgUnionBalls 17.6->17.7, avgUnionHits 2.411->2.400)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "nmf-latent-draw-topic-reconstruction",
+      "family": "nonnegative-matrix-factorization-latent-topics",
+      "gameScope": "both",
+      "description": "Factorize the strictly prior 120-draw binary incidence matrix X (T x N) via 15 deterministic Lee-Seung Frobenius multiplicative-update iterations of Rank-4 Non-Negative Matrix Factorization (X ~ W H) in buildDynamicGameConfigForDate, project the recency-weighted 2-draw state (0.65*d0 + 0.35*d1) onto H to reconstruct additive latent topic expectations xHat_b, compute the marginal-orthogonalized log-lift ln((xHat_b+0.02)/(mu_b+0.02)), cross-sectionally standardize across all N balls, and add a bounded adjustment (clamped to [-0.025, +0.035]) to compositeScore.",
+      "testedOnDraws": ["#01609", "#01445"],
+      "testDates": ["2027-01-01", "2027-01-02"],
+      "oos400Delta": "Regressed combined 400d from 42d/46t (+23.72%, p=0.0894, 2.30M VND) to 34d/35t (-5.86%, p=0.6617, 2.05M VND): 6/55 regressed 16d/19t -> 13d/14t (+4.95%, 1x 4/6, 1.15M VND; avgMasterPoolHits 1.575->1.655, avgUnionHits 1.480->1.470), 6/45 regressed 26d/27t -> 21d/21t (-11.92%, 4/6 2->1, 0.90M VND; avgMasterPoolHits 1.775->1.745, avgUnionHits 2.405->2.325)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 64d/68t (+4.52%, p=0.3740, 3.30M VND): 6/55 improved 21d/25t -> 25d/27t (+15.66%, p=0.2505, 1x 4/6, 1.80M VND; avgMasterPoolHits 1.571->1.626, avgUnionHits 1.437->1.440), while 6/45 regressed 44d/46t -> 39d/41t (-1.73%, 4/6 5->1, 1.50M VND; avgMasterPoolHits 1.843->1.834, avgUnionHits 2.414->2.346)",
+      "status": "REJECTED"
+    },
+    {
+      "id": "pearson-chi2-marginal-quota-wheel",
+      "family": "chi2-marginal-quota-allocation",
+      "gameScope": "both",
+      "description": "Replace the flat uniform per-ball usage step schedule (bal) in generateDayForecast's L(coreV,6,3,m) covering wheel with exact marginal Pearson Chi-Square discrepancy reduction (+36 * sum_{i in B} (2*(targetUse_i - u_i) - 1) / targetUse_i) matching each core ball's realized portfolio frequency u_i to its conviction-proportional target quota targetUse_i = clamp((coreSlots*6)*w_i/sum(w), 0.75, coreSlots-0.5).",
+      "testedOnDraws": ["#01609", "#01445"],
+      "testDates": ["2027-01-01", "2027-01-02"],
+      "oos400Delta": "Regressed combined 400d from 42d/46t (+23.72%, p=0.0894, 2.30M VND) to 27d/31t (-16.62%, p=0.8649, 1.89M VND): 6/55 regressed 16d/19t -> 9d/12t (-10.04%, 1x 4/6, 1.05M VND; avgUnionHits 1.480->1.490), 6/45 regressed 26d/27t -> 18d/19t (-20.31%, 4/6 2->1, 0.84M VND; avgUnionBalls 17.6->17.9, avgUnionHits 2.405->2.365)",
+      "oos700Delta": "Regressed combined 700d from 65d/71t (+9.13%, p=0.2464, 3.98M VND) to 53d/59t (-9.31%, p=0.7900, 3.41M VND): 6/55 regressed 21d/25t -> 16d/19t (-18.61%, 1x 4/6, 1.40M VND; avgUnionBalls 12.9->13.0, avgUnionHits 1.437->1.443), 6/45 regressed 44d/46t -> 37d/40t (-4.13%, 4/6 5->3, 2.01M VND; avgUnionBalls 17.6->18.0, avgUnionHits 2.414->2.409)",
       "status": "REJECTED"
     }
   ]

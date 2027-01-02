@@ -40,8 +40,8 @@ import {
 
 const emptySubscribe = () => () => {};
 const getClientTodayIso = () =>
-  getICTTelemetryClock(new Date()).isoDate || "2026-12-31";
-const getServerTodayIso = () => "2026-12-31";
+  getICTTelemetryClock(new Date()).isoDate || "2027-01-02";
+const getServerTodayIso = () => "2027-01-02";
 
 async function fetchLiveCloudSyncStatus(): Promise<SyncStatusResponse | null> {
   try {
@@ -153,8 +153,8 @@ async function fetchLiveCloudSyncStatus(): Promise<SyncStatusResponse | null> {
         b.date.localeCompare(a.date)
       );
 
-      const powerSeedFloor = Number(POWER_655_SEED_DRAWS[0]?.id ?? 1444);
-      const megaSeedFloor = Number(MEGA_645_SEED_DRAWS[0]?.id ?? 1608);
+      const powerSeedFloor = Number(POWER_655_SEED_DRAWS[0]?.id ?? 1445);
+      const megaSeedFloor = Number(MEGA_645_SEED_DRAWS[0]?.id ?? 1609);
 
       return {
         tier: "TIER_1_LIVE_CLOUD_HYBRID",
